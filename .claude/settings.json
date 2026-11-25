@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/trava-banco-royce.py\"",
+            "timeout": 15,
+            "statusMessage": "Trava de banco Royce"
+          }
+        ]
+      }
+    ]
+  }
+}
