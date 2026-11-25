@@ -1,0 +1,44 @@
+# Bancos de dados e procedures
+
+Todos SQL Server, acessados pelo pacote `mssql` 6.2.0 via connection string montada no topo de cada
+controller. **As senhas estão no código-fonte e no histórico do git; não as copie para nenhum outro lugar**
+(ver R-01 em [05-riscos-e-debitos.md](05-riscos-e-debitos.md)).
+
+## Conexões
+
+| Controller | Servidor (host,porta) | Banco | Usuário |
+|---|---|---|---|
+| `Documento.js`, `Portaria.js` | `191.238.219.249,1822` | `manbrape_pro` | `ace4` |
+| `NfControle.js` | `191.238.219.249,1822` | `royce` | `Internet` |
+| `NfControleDS.js` | `191.252.157.184,1822` | `Airo_DsAruja_Pro` | `ace4` (há outro par de credenciais comentado no arquivo) |
+| `Separacao/Pedidos.js` | `191.242.243.14,1844` | `royce_ctg` | `ace4` |
+
+Sufixo `_pro` sugere **produção**. Não há configuração para homologação/local.
+
+## Procedures chamadas
+
+| Procedure | Banco | Tipo _(pela convenção do ERP)_ | Parâmetros | Rota |
+|---|---|---|---|---|
+| `Sc_Ger_I_Portaria` | manbrape_pro | I = inclusão | `V_Id_Portaria` int, `V_Id_Horario`, `V_Veiculo`, `V_Placa`, `V_Condutor`, `V_Flg_Tipo`, `V_Empresa`, `V_Documento`, `V_Flg_Origem`, `V_Cracha` (varchar) | `POST /Portaria` |
+| `Sc_Ger_S_Portaria_Doc_Entrada` | manbrape_pro | S = seleção | `V_Documento` | `GET /PedirDocumento`, `GET /Documento` |
+| `Sc_Ger_S_Portaria_Doc` | manbrape_pro | S | `V_Documento` | `GET /DadosDoc` |
+| `Sc_Ger_S_Portaria_Doc_Saida` | manbrape_pro | S | `V_Cracha` | `GET /Saida` |
+| `Sc_Ger_M_PortariaArquivo` | manbrape_pro | M = manutenção | `V_TpOperacao`, `V_Documento`, `V_Id_Arquivo` int, `V_Id_TpArquivo` int, `V_Descricao`, `V_TpArq`, `V_Conteudo` image | `POST /InserirDocumento` |
+| `SE_ROY_App_M_EmbarqueAponta` | royce | M (específica Royce) | `V_Chave` | `POST /nf/nota` |
+| `Sc_Mob_M_TesteCodigoBarra` | Airo_DsAruja_Pro | M (mobile) | `V_CodigoBarra` | `POST /ds/nf/nota` |
+| `SE_ROY_App_S_Sep1` | royce_ctg | S | `V_Id_Codigo` int | `GET /separacao/pedidos` |
+| `SE_ROY_App_S_Sep2` | royce_ctg | S | `V_Id_Pedido` int | `GET /separacao/pedidos/item` |
+
+Prefixos: `Sc_` = procedure padrão do ERP; `SE_ROY_` = procedure específica (customização) da Royce;
+`Ger` = módulo geral; `Mob` = mobile. Letra após o módulo: `I` inclusão, `S` seleção, `M` manutenção
+_(inferência pela convenção do ERP Ace4)_.
+
+## Regras ao mexer no banco
+
+- Seguir `C:\Users\matth\source\repos\Ace4\CLAUDE.md`: só `select`/`insert` sem autorização;
+  `exec` de procedure, `update`, `delete`, `alter` etc. exigem autorização explícita **para o caso**.
+- Chamar a rota `POST` da API equivale a `exec` de procedure de manutenção em produção: mesma regra.
+- Para entender um retorno, leia a definição da procedure (`sp_helptext` / `object_definition`) em vez de
+  executá-la.
+- SQL entregue ao usuário segue o padrão de formatação do `CLAUDE.md` da pasta Ace4 (minúsculas, sem `dbo.`,
+  sem `;`).
