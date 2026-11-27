@@ -1,0 +1,38 @@
+{
+  "id": "dadosdoc.sucesso",
+  "request": {
+    "method": "GET",
+    "path": "/DadosDoc",
+    "auth": "header",
+    "query": {
+      "Documento": "11122233344"
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+      {
+        "Documento": "11122233344",
+        "Nome": "José D'Ávila"
+      }
+    ]
+  },
+  "connects": [
+    "manbrape_pro"
+  ],
+  "calls": [
+    {
+      "database": "manbrape_pro",
+      "procedure": "Sc_Ger_S_Portaria_Doc",
+      "inputs": [
+        {
+          "name": "V_Documento",
+          "type": "VarChar",
+          "value": "11122233344"
+        }
+      ]
+    }
+  ],
+  "unhandled": []
+}

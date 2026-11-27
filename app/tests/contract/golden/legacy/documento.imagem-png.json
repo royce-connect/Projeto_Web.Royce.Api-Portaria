@@ -1,0 +1,35 @@
+{
+  "id": "documento.imagem-png",
+  "request": {
+    "method": "GET",
+    "path": "/Documento",
+    "auth": "query",
+    "query": {
+      "Documento": "11122233344"
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "image/jpg",
+    "body": {
+      "base64": "iVBORw0K"
+    }
+  },
+  "connects": [
+    "manbrape_pro"
+  ],
+  "calls": [
+    {
+      "database": "manbrape_pro",
+      "procedure": "Sc_Ger_S_Portaria_Doc_Entrada",
+      "inputs": [
+        {
+          "name": "V_Documento",
+          "type": "VarChar",
+          "value": "11122233344"
+        }
+      ]
+    }
+  ],
+  "unhandled": []
+}

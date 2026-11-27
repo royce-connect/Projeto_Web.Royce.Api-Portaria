@@ -1,0 +1,65 @@
+{
+  "id": "inserirdocumento.sem-arquivo",
+  "request": {
+    "method": "POST",
+    "path": "/InserirDocumento",
+    "auth": "header",
+    "body": {
+      "TpOperacao": "D",
+      "Id_Arquivo": 7,
+      "Arquivo_64": ""
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+  },
+  "connects": [
+    "manbrape_pro"
+  ],
+  "calls": [
+    {
+      "database": "manbrape_pro",
+      "procedure": "Sc_Ger_M_PortariaArquivo",
+      "inputs": [
+        {
+          "name": "V_TpOperacao",
+          "type": "VarChar",
+          "value": "D"
+        },
+        {
+          "name": "V_Documento",
+          "type": "VarChar",
+          "value": null
+        },
+        {
+          "name": "V_Id_Arquivo",
+          "type": "Int",
+          "value": 7
+        },
+        {
+          "name": "V_Id_TpArquivo",
+          "type": "Int",
+          "value": null
+        },
+        {
+          "name": "V_Descricao",
+          "type": "VarChar",
+          "value": null
+        },
+        {
+          "name": "V_TpArq",
+          "type": "VarChar",
+          "value": null
+        },
+        {
+          "name": "V_Conteudo",
+          "type": "Image",
+          "value": null
+        }
+      ]
+    }
+  ],
+  "unhandled": []
+}

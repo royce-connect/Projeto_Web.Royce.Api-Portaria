@@ -1,0 +1,38 @@
+{
+  "id": "saida.sucesso",
+  "request": {
+    "method": "GET",
+    "path": "/Saida",
+    "auth": "header",
+    "query": {
+      "Cracha": "123"
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+      {
+        "Nome": "José D'Ávila",
+        "Cracha": "123"
+      }
+    ]
+  },
+  "connects": [
+    "manbrape_pro"
+  ],
+  "calls": [
+    {
+      "database": "manbrape_pro",
+      "procedure": "Sc_Ger_S_Portaria_Doc_Saida",
+      "inputs": [
+        {
+          "name": "V_Cracha",
+          "type": "VarChar",
+          "value": "123"
+        }
+      ]
+    }
+  ],
+  "unhandled": []
+}

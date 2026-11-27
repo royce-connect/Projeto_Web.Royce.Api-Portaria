@@ -1,0 +1,29 @@
+{
+  "id": "documento.auth-so-no-header",
+  "request": {
+    "method": "GET",
+    "path": "/Documento",
+    "auth": "header",
+    "query": {
+      "Documento": "11122233344"
+    }
+  },
+  "response": {
+    "status": 203,
+    "contentType": "application/json",
+    "body": {
+      "success": false,
+      "message": "Não permitido"
+    }
+  },
+  "connects": [
+    "manbrape_pro"
+  ],
+  "calls": [],
+  "unhandled": [
+    {
+      "name": "Error",
+      "code": "ERR_HTTP_HEADERS_SENT"
+    }
+  ]
+}

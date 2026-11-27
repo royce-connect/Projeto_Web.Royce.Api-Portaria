@@ -1,0 +1,22 @@
+{
+  "id": "saida.sem-auth",
+  "request": {
+    "method": "GET",
+    "path": "/Saida",
+    "auth": "none",
+    "query": {
+      "Cracha": "123"
+    }
+  },
+  "response": {
+    "status": 203,
+    "contentType": "application/json",
+    "body": {
+      "success": false,
+      "message": "Requisição não permitida!"
+    }
+  },
+  "connects": [],
+  "calls": [],
+  "unhandled": []
+}

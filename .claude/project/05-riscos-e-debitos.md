@@ -23,6 +23,11 @@ banco**; itens marcados "não reproduzido" precisam de reprodução antes de qua
   LGPD) e grava registros de portaria e embarque.
 - Sem HTTPS na aplicação: confirmar se o proxy faz TLS; senão o segredo e as imagens trafegam em claro.
 
+### R-10: `/Documento` sem linhas deixa a requisição pendurada (Média, reproduzido)
+- `writeHead(200)` roda antes de ler `recordset[0].Conteudo`; com zero linhas o `TypeError` cai no `catch`,
+  que tenta responder 404 com headers já enviados (`ERR_HTTP_HEADERS_SENT`, não tratado). O cliente fica
+  sem resposta até o timeout. Reproduzido pelo harness de caracterização (golden `documento.zero-linhas`).
+
 ### R-08: Vazamento de detalhes internos no erro (Média)
 - O 404 devolve a mensagem crua do SQL Server (nomes de objetos, constraints) ou o objeto de erro.
 

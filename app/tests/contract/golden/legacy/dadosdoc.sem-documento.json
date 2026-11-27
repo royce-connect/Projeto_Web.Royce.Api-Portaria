@@ -1,0 +1,30 @@
+{
+  "id": "dadosdoc.sem-documento",
+  "request": {
+    "method": "GET",
+    "path": "/DadosDoc",
+    "auth": "header"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+  },
+  "connects": [
+    "manbrape_pro"
+  ],
+  "calls": [
+    {
+      "database": "manbrape_pro",
+      "procedure": "Sc_Ger_S_Portaria_Doc",
+      "inputs": [
+        {
+          "name": "V_Documento",
+          "type": "VarChar",
+          "value": null
+        }
+      ]
+    }
+  ],
+  "unhandled": []
+}

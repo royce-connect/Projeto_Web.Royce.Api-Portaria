@@ -1,0 +1,33 @@
+{
+  "id": "separacao.pedidos-codigo-invalido",
+  "request": {
+    "method": "GET",
+    "path": "/separacao/pedidos",
+    "auth": "header",
+    "query": {
+      "Codigo": "abc"
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+  },
+  "connects": [
+    "royce_ctg"
+  ],
+  "calls": [
+    {
+      "database": "royce_ctg",
+      "procedure": "SE_ROY_App_S_Sep1",
+      "inputs": [
+        {
+          "name": "V_Id_Codigo",
+          "type": "Int",
+          "value": "abc"
+        }
+      ]
+    }
+  ],
+  "unhandled": []
+}

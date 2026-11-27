@@ -1,0 +1,80 @@
+{
+  "id": "portaria.erro-texto",
+  "request": {
+    "method": "POST",
+    "path": "/Portaria",
+    "auth": "header",
+    "body": {
+      "Id_Horario": "2024-01-24T09:05:00"
+    }
+  },
+  "response": {
+    "status": 404,
+    "contentType": "application/json",
+    "body": {
+      "Mensagem": "falha em texto"
+    }
+  },
+  "connects": [
+    "manbrape_pro"
+  ],
+  "calls": [
+    {
+      "database": "manbrape_pro",
+      "procedure": "Sc_Ger_I_Portaria",
+      "inputs": [
+        {
+          "name": "V_Id_Portaria",
+          "type": "Int",
+          "value": null
+        },
+        {
+          "name": "V_Id_Horario",
+          "type": "VarChar",
+          "value": "2024-01-24T09:05:00"
+        },
+        {
+          "name": "V_Veiculo",
+          "type": "VarChar",
+          "value": null
+        },
+        {
+          "name": "V_Placa",
+          "type": "VarChar",
+          "value": null
+        },
+        {
+          "name": "V_Condutor",
+          "type": "VarChar",
+          "value": null
+        },
+        {
+          "name": "V_Flg_Tipo",
+          "type": "VarChar",
+          "value": null
+        },
+        {
+          "name": "V_Empresa",
+          "type": "VarChar",
+          "value": null
+        },
+        {
+          "name": "V_Documento",
+          "type": "VarChar",
+          "value": null
+        },
+        {
+          "name": "V_Flg_Origem",
+          "type": "VarChar",
+          "value": null
+        },
+        {
+          "name": "V_Cracha",
+          "type": "VarChar",
+          "value": null
+        }
+      ]
+    }
+  ],
+  "unhandled": []
+}

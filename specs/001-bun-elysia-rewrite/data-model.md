@@ -105,7 +105,7 @@ Catálogo (9 descritores): `Sc_Ger_I_Portaria`, `Sc_Ger_S_Portaria_Doc_Entrada`,
 ### AppError (união discriminada)
 | `kind` | Campos | Origem |
 |---|---|---|
-| `Unauthorized` | — | credencial ausente/inválida |
+| `Unauthorized` | `message` (por rota; golden F-01) | credencial ausente/inválida |
 | `Validation` | `field`, `message` | schema/regra de entrada |
 | `NotFound` | `message` | imagem sem linha/conteúdo |
 | `ProcedureFailed` | `message` (texto do `raiserror`) | erro de negócio vindo da procedure |

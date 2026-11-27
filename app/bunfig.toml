@@ -1,0 +1,7 @@
+[test]
+# Guard de rede: qualquer teste só alcança o loopback (constituição, princípio I).
+preload = ["./tests/setup/network-guard.ts"]
+coverageSkipTestFiles = true
+coverageReporter = ["text", "lcov"]
+coverageDir = "../.work/coverage"
+# Limite por pasta (domain/application >= 95%) é conferido em scripts/check.ts sobre o lcov.

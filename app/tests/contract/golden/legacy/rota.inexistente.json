@@ -1,0 +1,18 @@
+{
+  "id": "rota.inexistente",
+  "request": {
+    "method": "GET",
+    "path": "/NaoExiste",
+    "auth": "header"
+  },
+  "response": {
+    "status": 404,
+    "contentType": "text/html",
+    "body": {
+      "htmlPrimeiraLinha": "Cannot GET /NaoExiste"
+    }
+  },
+  "connects": [],
+  "calls": [],
+  "unhandled": []
+}

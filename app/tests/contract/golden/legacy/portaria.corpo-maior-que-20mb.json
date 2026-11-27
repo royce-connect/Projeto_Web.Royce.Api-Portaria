@@ -1,0 +1,21 @@
+{
+  "id": "portaria.corpo-maior-que-20mb",
+  "request": {
+    "method": "POST",
+    "path": "/Portaria",
+    "auth": "header",
+    "body": {
+      "$size": 21000000
+    }
+  },
+  "response": {
+    "status": 413,
+    "contentType": "text/html",
+    "body": {
+      "htmlPrimeiraLinha": "PayloadTooLargeError: request entity too large"
+    }
+  },
+  "connects": [],
+  "calls": [],
+  "unhandled": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "separacao.itens",
+  "request": {
+    "method": "GET",
+    "path": "/separacao/pedidos/item",
+    "auth": "header",
+    "query": {
+      "Pedido": "55"
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+      {
+        "Item": 1,
+        "Produto": "Parafuso 3/8\"",
+        "Qtde": 10
+      }
+    ]
+  },
+  "connects": [
+    "royce_ctg"
+  ],
+  "calls": [
+    {
+      "database": "royce_ctg",
+      "procedure": "SE_ROY_App_S_Sep2",
+      "inputs": [
+        {
+          "name": "V_Id_Pedido",
+          "type": "Int",
+          "value": "55"
+        }
+      ]
+    }
+  ],
+  "unhandled": []
+}

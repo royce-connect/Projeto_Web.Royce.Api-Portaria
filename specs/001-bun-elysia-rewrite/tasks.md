@@ -40,14 +40,14 @@ correção, mostrar o teste vermelho, restaurar.
 
 **Purpose**: pacote `app/`, ferramentas de qualidade e as defesas de segurança dos testes
 
-- [ ] T001 Criar `app/package.json` (nome `royce-portaria-api`, `type: module`, `engines.bun`, deps exatas `elysia` 1.4.x e `mssql`; dev `typescript`, `@biomejs/biome`, `@testcontainers/mssqlserver`, `@types/mssql`; scripts `test`, `check`, `dev`, `characterize`), `app/.bun-version` e `app/tsconfig.json` com `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `noFallthroughCasesInSwitch`, `verbatimModuleSyntax`
-- [ ] T002 [P] Criar `app/biome.json` com `noExplicitAny: error`, `noNonNullAssertion: error`, `useImportType`, formatter padrão
-- [ ] T003 [P] Criar `app/bunfig.toml` com `[test] preload = ["./tests/setup/network-guard.ts"]`, `coverageThreshold` e `coverageSkipTestFiles`
-- [ ] T004 Teste (vermelho) `app/tests/unit/setup/network-guard.test.ts`: conexão TCP/TLS/`fetch`/`Bun.connect` para `203.0.113.10` lança `NetworkGuardError` sem tocar a rede; `127.0.0.1`, `::1` e `localhost` permitidos; guard falha se `APP_ENV` ≠ `test`
-- [ ] T005 Implementar `app/tests/setup/network-guard.ts` (patch de `net.Socket.prototype.connect`, `tls.connect`, `globalThis.fetch`, `Bun.connect`; define `APP_ENV=test`)
-- [ ] T006 [P] Teste (vermelho) `app/tests/unit/scripts/check-secrets.test.ts`: detecta connection string com **valor não vazio** em `Password`/`Pwd`/`User Id`, IPs da lista de bancos do legado e tokens literais em arquivos de `app/` e `specs/`; ignora `src/` legado (R-01 conhecido) e `.claude/`; arquivo limpo passa; a menção ao nome do padrão em documentação (como nesta task) **não** dispara
-- [ ] T007 Implementar `app/scripts/check-secrets.ts` (lista arquivos versionados via `git ls-files`, sai ≠ 0 com arquivo:linha sem imprimir o valor)
-- [ ] T008 Implementar `app/scripts/check.ts` (gate `bun run check`: `tsc --noEmit`, `biome check`, `bun test` padrão, cobertura, `check-secrets`, `python -I .claude/hooks/test_trava_banco_royce.py` quando a trava existir; reporta qual etapa falhou)
+- [x] T001 Criar `app/package.json` (nome `royce-portaria-api`, `type: module`, `engines.bun`, deps exatas `elysia` 1.4.x e `mssql`; dev `typescript`, `@biomejs/biome`, `@testcontainers/mssqlserver`, `@types/mssql`; scripts `test`, `check`, `dev`, `characterize`), `app/.bun-version` e `app/tsconfig.json` com `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noImplicitOverride`, `noFallthroughCasesInSwitch`, `verbatimModuleSyntax`
+- [x] T002 [P] Criar `app/biome.json` com `noExplicitAny: error`, `noNonNullAssertion: error`, `useImportType`, formatter padrão
+- [x] T003 [P] Criar `app/bunfig.toml` com `[test] preload = ["./tests/setup/network-guard.ts"]`, `coverageThreshold` e `coverageSkipTestFiles`
+- [x] T004 Teste (vermelho) `app/tests/unit/setup/network-guard.test.ts`: conexão TCP/TLS/`fetch`/`Bun.connect` para `203.0.113.10` lança `NetworkGuardError` sem tocar a rede; `127.0.0.1`, `::1` e `localhost` permitidos; guard falha se `APP_ENV` ≠ `test`
+- [x] T005 Implementar `app/tests/setup/network-guard.ts` (patch de `net.Socket.prototype.connect`, `tls.connect`, `globalThis.fetch`, `Bun.connect`; define `APP_ENV=test`)
+- [x] T006 [P] Teste (vermelho) `app/tests/unit/scripts/check-secrets.test.ts`: detecta connection string com **valor não vazio** em `Password`/`Pwd`/`User Id`, IPs da lista de bancos do legado e tokens literais em arquivos de `app/` e `specs/`; ignora `src/` legado (R-01 conhecido) e `.claude/`; arquivo limpo passa; a menção ao nome do padrão em documentação (como nesta task) **não** dispara
+- [x] T007 Implementar `app/scripts/check-secrets.ts` (lista arquivos versionados via `git ls-files`, sai ≠ 0 com arquivo:linha sem imprimir o valor)
+- [x] T008 Implementar `app/scripts/check.ts` (gate `bun run check`: `tsc --noEmit`, `biome check`, `bun test` padrão, cobertura, `check-secrets`, `python -I .claude/hooks/test_trava_banco_royce.py` quando a trava existir; reporta qual etapa falhou)
 - [x] T009 Trava de banco: hook `.claude/hooks/trava-banco-royce.py` + 49 casos em `.claude/hooks/test_trava_banco_royce.py`, cobrindo start da API nova sem `DB_DRIVER=fake` (feito em 2026-11-25, com vermelho → verde → mutação registrados)
 
 **Checkpoint**: `bun run check` roda (mesmo sem código de produção) e o guard de rede está provado.
@@ -62,41 +62,41 @@ correção, mostrar o teste vermelho, restaurar.
 
 ### Oráculo do legado (harness de caracterização)
 
-- [ ] T010 Teste (vermelho) `app/tests/characterization/fake-mssql.test.cjs` (`node --test`): o `mssql` falso imita `connect/request/input/execute/close`, tipos `VarChar/Int/Image`, grava `{ database, procedure, inputs }` (só o `Database=` da connection string, nunca usuário/senha) e reproduz os 3 formatos de erro do legado (string, `originalError.info.message`, objeto)
-- [ ] T011 Implementar `app/tests/characterization/fake-mssql.cjs` e `app/tests/characterization/network-guard.cjs` (bloqueia sockets fora do loopback e aborta se o `mssql` real for resolvido)
-- [ ] T012 Implementar `app/tests/characterization/legacy.characterization.test.cjs`: monta `src/routes.js` num Express em porta efêmera de loopback com o `mssql` falso, roda os cenários de cada rota (sucesso, sem auth, auth errada, campo ausente, erro de procedure nos 3 formatos, zero linhas, 3 grafias de rota, JSON malformado, corpo > 20 MiB) e grava/compara `app/tests/contract/golden/legacy/<rota>.<cenario>.json` (status, `content-type` sem charset, corpo; regravar só com `UPDATE_SNAPSHOTS=1`); script `characterize` faz `npm ci` na raiz antes
-- [ ] T013 Revisar os golden gerados contra `.claude/project/02-endpoints.md`; registrar em `app/tests/contract/golden/legacy/README.md` cada comportamento surpreendente encontrado (vira D-xx ou novo teste de regressão)
+- [x] T010 Teste (vermelho) `app/tests/characterization/fake-mssql.test.cjs` (`node --test`): o `mssql` falso imita `connect/request/input/execute/close`, tipos `VarChar/Int/Image`, grava `{ database, procedure, inputs }` (só o `Database=` da connection string, nunca usuário/senha) e reproduz os 3 formatos de erro do legado (string, `originalError.info.message`, objeto)
+- [x] T011 Implementar `app/tests/characterization/fake-mssql.cjs` e `app/tests/characterization/network-guard.cjs` (bloqueia sockets fora do loopback e aborta se o `mssql` real for resolvido)
+- [x] T012 Implementar `app/tests/characterization/legacy.characterization.test.cjs`: monta `src/routes.js` num Express em porta efêmera de loopback com o `mssql` falso, roda os cenários de cada rota (sucesso, sem auth, auth errada, campo ausente, erro de procedure nos 3 formatos, zero linhas, 3 grafias de rota, JSON malformado, corpo > 20 MiB) e grava/compara `app/tests/contract/golden/legacy/<rota>.<cenario>.json` (status, `content-type` sem charset, corpo; regravar só com `UPDATE_SNAPSHOTS=1`); script `characterize` faz `npm ci` na raiz antes
+- [x] T013 Revisar os golden gerados contra `.claude/project/02-endpoints.md`; registrar em `app/tests/contract/golden/legacy/README.md` cada comportamento surpreendente encontrado (vira D-xx ou novo teste de regressão)
 
 ### Spike de driver
 
-- [ ] T014 [P] Teste unitário de tipos `app/tests/unit/types/params-of.test.ts` (usa `@ts-expect-error`): `ParamsOf` recusa chave faltando, chave sobrando e tipo errado (contrato `contracts/procedure-gateway.md` garantia 1)
-- [ ] T015 Spike `app/tests/sql/spike.test.ts` (opt-in `APP_IT_SQL=1`, pulado com aviso sem Docker): `mssql` no Bun contra SQL Server em contêiner via `@testcontainers/mssqlserver` — conexão com `encrypt`, `execute` com `varchar/int/image`, `raiserror`, timeout, cancelamento, 50 chamadas concorrentes. Registrar resultado e decisão (seguir / plano B sidecar) em `specs/001-bun-elysia-rewrite/spikes/T015-bun-mssql.md`
-- [ ] T016 Criar `app/tests/sql/fixtures/procedures-falsas.sql`: 9 procedures **falsas** com a mesma assinatura das reais (data-model.md, todas as entidades de entrada) que devolvem linhas determinísticas e `raiserror` sob gatilho ⛔ db/001
+- [x] T014 [P] Teste unitário de tipos `app/tests/unit/types/params-of.test.ts` (usa `@ts-expect-error`): `ParamsOf` recusa chave faltando, chave sobrando e tipo errado (contrato `contracts/procedure-gateway.md` garantia 1)
+- [ ] T015 ⏳ (parcial; aguarda Docker — ver spikes/T015-bun-mssql.md) Spike `app/tests/sql/spike.test.ts` (opt-in `APP_IT_SQL=1`, pulado com aviso sem Docker): `mssql` no Bun contra SQL Server em contêiner via `@testcontainers/mssqlserver` — conexão com `encrypt`, `execute` com `varchar/int/image`, `raiserror`, timeout, cancelamento, 50 chamadas concorrentes. Registrar resultado e decisão (seguir / plano B sidecar) em `specs/001-bun-elysia-rewrite/spikes/T015-bun-mssql.md`
+- [x] T016 Criar `app/tests/sql/fixtures/procedures-falsas.sql`: 9 procedures **falsas** com a mesma assinatura das reais (data-model.md, todas as entidades de entrada) que devolvem linhas determinísticas e `raiserror` sob gatilho ⛔ db/001
 
 ### Domínio base
 
-- [ ] T017 [P] Teste (vermelho) `app/tests/unit/domain/result.test.ts` e `app/tests/unit/domain/errors.test.ts`: `ok/err/map/flatMap`, exaustividade de `AppError` (data-model.md AppError)
-- [ ] T018 [P] Implementar `app/src/domain/result.ts` e `app/src/domain/errors.ts`
-- [ ] T019 [P] Teste (vermelho) `app/tests/unit/domain/values.test.ts`: `parseInt32` (data-model.md convenção Inteiro: `0`, `-1`, `2147483647`, `2147483648`, `-2147483649`, `1.5`, `"1,5"`, `"1e3"`, `""`, `" 7 "`, `null`, `undefined`, número JSON e texto) e `parseTexto` (data-model.md convenção Texto: acento, apóstrofo, emoji, CRLF, 4.000 e 4.001 caracteres, não-string)
-- [ ] T020 Implementar `app/src/domain/values.ts`
+- [x] T017 [P] Teste (vermelho) `app/tests/unit/domain/result.test.ts` e `app/tests/unit/domain/errors.test.ts`: `ok/err/map/flatMap`, exaustividade de `AppError` (data-model.md AppError)
+- [x] T018 [P] Implementar `app/src/domain/result.ts` e `app/src/domain/errors.ts`
+- [x] T019 [P] Teste (vermelho) `app/tests/unit/domain/values.test.ts`: `parseInt32` (data-model.md convenção Inteiro: `0`, `-1`, `2147483647`, `2147483648`, `-2147483649`, `1.5`, `"1,5"`, `"1e3"`, `""`, `" 7 "`, `null`, `undefined`, número JSON e texto) e `parseTexto` (data-model.md convenção Texto: acento, apóstrofo, emoji, CRLF, 4.000 e 4.001 caracteres, não-string)
+- [x] T020 Implementar `app/src/domain/values.ts`
 
 ### Configuração
 
-- [ ] T021 Teste (vermelho) `app/tests/unit/infrastructure/config.test.ts`: `loadConfig(env)` com todos os invariantes de data-model.md AppConfig (`production` + `fake` recusado; `mssql` sem `APP_DB_ALLOW_REAL=1` recusado; `API_CLIENT_TOKENS` vazio recusado; `PORT` 0/65536 recusado; padrões `PORT=3333`, `LEGACY_COMPAT=true`, timeouts e `BODY_LIMIT_BYTES`); mensagens citam a variável e **nunca** o valor (asserção de que a senha de teste não aparece)
-- [ ] T022 Implementar `app/src/infrastructure/config/config.ts` (schema TypeBox, função pura)
+- [x] T021 Teste (vermelho) `app/tests/unit/infrastructure/config.test.ts`: `loadConfig(env)` com todos os invariantes de data-model.md AppConfig (`production` + `fake` recusado; `mssql` sem `APP_DB_ALLOW_REAL=1` recusado; `API_CLIENT_TOKENS` vazio recusado; `PORT` 0/65536 recusado; padrões `PORT=3333`, `LEGACY_COMPAT=true`, timeouts e `BODY_LIMIT_BYTES`); mensagens citam a variável e **nunca** o valor (asserção de que a senha de teste não aparece)
+- [x] T022 Implementar `app/src/infrastructure/config/config.ts` (schema TypeBox, função pura)
 
 ### Gateway
 
-- [ ] T023 Implementar `app/src/application/ports/procedure-gateway.ts`, `ports/logger.ts`, `ports/clock.ts`, `ports/id.ts` (contrato `contracts/procedure-gateway.md`) até T014 ficar verde
-- [ ] T024 Implementar `app/src/application/procedures/catalog.ts`: os 9 descritores (data-model.md ProcedureDescriptor e entidades de entrada) ⛔ db/001
-- [ ] T025 [P] Teste (vermelho) `app/tests/unit/infrastructure/fake-gateway.test.ts`: grava chamadas, fixtures JSON, atraso, falha programada, recusa em `production`
-- [ ] T026 Implementar `app/src/infrastructure/sql/fake-gateway.ts`
-- [ ] T027 [P] Teste (vermelho) `app/tests/unit/infrastructure/classify-error.test.ts`: erro de `raiserror` (número ≥ 50000) → `ProcedureFailed` com mensagem; `ELOGIN`, `ESOCKET`, `ETIMEOUT`, `ECANCEL`, `ECONNCLOSED` → `DatabaseUnavailable` com `reason`; erro sem `originalError.info` (o que derrubava o legado, R-04) → `DatabaseUnavailable`; mensagem com host/usuário nunca vaza
-- [ ] T028 Implementar `app/src/infrastructure/sql/classify-error.ts`
-- [ ] T029 [P] Teste (vermelho) `app/tests/unit/infrastructure/pool-registry.test.ts` com fábrica de pool falsa: um pool por alias; single-flight (10 chamadas simultâneas → 1 conexão); falha de conexão não fica em cache (próxima tenta de novo); `close()` fecha todos; pools de aliases diferentes nunca compartilhados
-- [ ] T030 Implementar `app/src/infrastructure/sql/pool-registry.ts`
-- [ ] T031 Teste (vermelho, opt-in `APP_IT_SQL=1`) `app/tests/sql/mssql-gateway.sql.test.ts` contra o contêiner com `procedures-falsas.sql`: parâmetros chegam tipados (inclusive texto hostil e injeção `'; drop table x --` como literal), só o 1º result set volta, zero linhas, mapeamento de tipos de coluna (datetime, decimal, bigint, bit, varbinary, nulos) ⛔ db/001, `raiserror` → `ProcedureFailed`, login errado → `DatabaseUnavailable(login)`, timeout, `signal` abortado, 50 chamadas concorrentes em 2 bancos
-- [ ] T032 Implementar `app/src/infrastructure/sql/mssql-gateway.ts` (usa pool-registry, classify-error, timeout e `AbortSignal`)
+- [x] T023 Implementar `app/src/application/ports/procedure-gateway.ts`, `ports/logger.ts`, `ports/clock.ts`, `ports/id.ts` (contrato `contracts/procedure-gateway.md`) até T014 ficar verde
+- [x] T024 Implementar `app/src/application/procedures/catalog.ts`: os 9 descritores (data-model.md ProcedureDescriptor e entidades de entrada) ⛔ db/001
+- [x] T025 [P] Teste (vermelho) `app/tests/unit/infrastructure/fake-gateway.test.ts`: grava chamadas, fixtures JSON, atraso, falha programada, recusa em `production`
+- [x] T026 Implementar `app/src/infrastructure/sql/fake-gateway.ts`
+- [x] T027 [P] Teste (vermelho) `app/tests/unit/infrastructure/classify-error.test.ts`: erro de `raiserror` (número ≥ 50000) → `ProcedureFailed` com mensagem; `ELOGIN`, `ESOCKET`, `ETIMEOUT`, `ECANCEL`, `ECONNCLOSED` → `DatabaseUnavailable` com `reason`; erro sem `originalError.info` (o que derrubava o legado, R-04) → `DatabaseUnavailable`; mensagem com host/usuário nunca vaza
+- [x] T028 Implementar `app/src/infrastructure/sql/classify-error.ts`
+- [x] T029 [P] Teste (vermelho) `app/tests/unit/infrastructure/pool-registry.test.ts` com fábrica de pool falsa: um pool por alias; single-flight (10 chamadas simultâneas → 1 conexão); falha de conexão não fica em cache (próxima tenta de novo); `close()` fecha todos; pools de aliases diferentes nunca compartilhados
+- [x] T030 Implementar `app/src/infrastructure/sql/pool-registry.ts`
+- [ ] T031 ⏳ (unitário com pool falso feito em tests/unit/infrastructure/mssql-gateway.test.ts; parte SQL aguarda Docker) Teste (vermelho, opt-in `APP_IT_SQL=1`) `app/tests/sql/mssql-gateway.sql.test.ts` contra o contêiner com `procedures-falsas.sql`: parâmetros chegam tipados (inclusive texto hostil e injeção `'; drop table x --` como literal), só o 1º result set volta, zero linhas, mapeamento de tipos de coluna (datetime, decimal, bigint, bit, varbinary, nulos) ⛔ db/001, `raiserror` → `ProcedureFailed`, login errado → `DatabaseUnavailable(login)`, timeout, `signal` abortado, 50 chamadas concorrentes em 2 bancos
+- [x] T032 Implementar `app/src/infrastructure/sql/mssql-gateway.ts` (usa pool-registry, classify-error, timeout e `AbortSignal`)
 
 ### Observabilidade
 
@@ -161,7 +161,7 @@ correção, mostrar o teste vermelho, restaurar.
 - [ ] T059 [P] [US2] Teste de contrato `app/tests/contract/documento.contract.test.ts`: golden de `PedirDocumento` (inclusive `Conteudo` como Buffer JSON), `DadosDoc`, `Documento`, `InserirDocumento`; divergências só D-05, D-06, D-07, D-08, D-11
 - [ ] T060 [P] [US2] Regressão `app/tests/regression/R05-documento-auth-invalida.test.ts`: `documento_com_autorizacao_invalida_responde_uma_vez_sem_consultar_banco` (conta respostas e `fake.calls.length === 0`)
 - [ ] T061 [P] [US2] Regressão `app/tests/regression/R06-base64-corrompido.test.ts`: `arquivo_base64_corrompido_nao_e_gravado` (D-05)
-- [ ] T062 [P] [US2] Regressão `app/tests/regression/R07-imagem-inexistente.test.ts`: `imagem_de_documento_inexistente_responde_mensagem_em_texto` (D-07)
+- [ ] T062 [P] [US2] Regressão `app/tests/regression/R10-imagem-inexistente.test.ts`: `imagem_de_documento_inexistente_responde_em_vez_de_pendurar` (R-10, D-07; golden F-02: o legado não respondia)
 
 ### Implementation for User Story 2
 

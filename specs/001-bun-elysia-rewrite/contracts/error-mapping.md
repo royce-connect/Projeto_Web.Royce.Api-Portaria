@@ -6,7 +6,7 @@ rota por linha.
 
 | `AppError.kind` | Compat: status | Compat: corpo | Strict: status | Strict: corpo |
 |---|---|---|---|---|
-| `Unauthorized` | 203 | `{"success":false,"message":"Requisição não permitida!"}` | 401 | idem |
+| `Unauthorized` | 203 | `{"success":false,"message":"Requisição não permitida!"}` (em `/Documento`: `"Não permitido"`) | 401 | idem |
 | `Validation` | 404 | `{"Mensagem":"<campo>: <motivo>"}` | 400 | `{"Mensagem":...,"campo":"<campo>"}` |
 | `NotFound` | 404 | `{"Mensagem":"Documento não encontrado"}` | 404 | idem |
 | `ProcedureFailed` | 404 | `{"Mensagem":"<texto do raiserror>"}` | 422 | idem |

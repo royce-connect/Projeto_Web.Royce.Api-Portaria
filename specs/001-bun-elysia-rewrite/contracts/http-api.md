@@ -11,7 +11,7 @@ compatível** (padrão); o modo estrito muda só os status de erro (ver `error-m
 | Porta | `PORT` (padrão 3333) |
 | Caixa da rota / barra final | indiferentes (`/portaria/` = `/Portaria`) |
 | Autenticação | header `Authorization` ∈ `API_CLIENT_TOKENS` (comparação exata, sensível a caixa) |
-| Recusa de autenticação | `203` `{"success":false,"message":"Requisição não permitida!"}` |
+| Recusa de autenticação | `203` `{"success":false,"message":"Requisição não permitida!"}`; em `GET /Documento` a mensagem é `"Não permitido"` (golden F-01) |
 | Sucesso | `200` `application/json` com `Row[]` (primeiro result set, `toLegacyJson`) |
 | Erro | `404` `{"Mensagem":"<texto>"}` (`Mensagem` sempre string) |
 | Corpo | JSON, até `BODY_LIMIT_BYTES` (20 MiB); sem `Content-Type` JSON → tratado como `{}` |

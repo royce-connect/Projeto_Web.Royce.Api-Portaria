@@ -1,0 +1,92 @@
+{
+  "id": "portaria.sucesso",
+  "request": {
+    "method": "POST",
+    "path": "/Portaria",
+    "auth": "header",
+    "body": {
+      "Id_Portaria": 1,
+      "Id_Horario": "2024-01-24T9:05:00",
+      "Veiculo": "Caminhão baú",
+      "Placa": "ABC1D23",
+      "Condutor": "José D'Ávila",
+      "Flg_Tipo": "E",
+      "Empresa": "Transportes Exemplo Ltda",
+      "Documento": "11122233344",
+      "Flg_Origem": "A",
+      "Cracha": "123"
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+      {
+        "Retorno": 1,
+        "Mensagem": "Registrado"
+      }
+    ]
+  },
+  "connects": [
+    "manbrape_pro"
+  ],
+  "calls": [
+    {
+      "database": "manbrape_pro",
+      "procedure": "Sc_Ger_I_Portaria",
+      "inputs": [
+        {
+          "name": "V_Id_Portaria",
+          "type": "Int",
+          "value": 1
+        },
+        {
+          "name": "V_Id_Horario",
+          "type": "VarChar",
+          "value": "2024-01-24T09:05:00"
+        },
+        {
+          "name": "V_Veiculo",
+          "type": "VarChar",
+          "value": "Caminhão baú"
+        },
+        {
+          "name": "V_Placa",
+          "type": "VarChar",
+          "value": "ABC1D23"
+        },
+        {
+          "name": "V_Condutor",
+          "type": "VarChar",
+          "value": "José D'Ávila"
+        },
+        {
+          "name": "V_Flg_Tipo",
+          "type": "VarChar",
+          "value": "E"
+        },
+        {
+          "name": "V_Empresa",
+          "type": "VarChar",
+          "value": "Transportes Exemplo Ltda"
+        },
+        {
+          "name": "V_Documento",
+          "type": "VarChar",
+          "value": "11122233344"
+        },
+        {
+          "name": "V_Flg_Origem",
+          "type": "VarChar",
+          "value": "A"
+        },
+        {
+          "name": "V_Cracha",
+          "type": "VarChar",
+          "value": "123"
+        }
+      ]
+    }
+  ],
+  "unhandled": []
+}

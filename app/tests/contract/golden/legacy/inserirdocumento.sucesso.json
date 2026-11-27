@@ -1,0 +1,75 @@
+{
+  "id": "inserirdocumento.sucesso",
+  "request": {
+    "method": "POST",
+    "path": "/InserirDocumento",
+    "auth": "header",
+    "body": {
+      "TpOperacao": "I",
+      "Documento": "11122233344",
+      "Id_Arquivo": 7,
+      "Id_TpArquivo": 2,
+      "Descricao": "Foto do documento",
+      "TpArq": "JPG",
+      "Arquivo_64": "/9j/4AAQ"
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+      {
+        "Id_Arquivo": 7
+      }
+    ]
+  },
+  "connects": [
+    "manbrape_pro"
+  ],
+  "calls": [
+    {
+      "database": "manbrape_pro",
+      "procedure": "Sc_Ger_M_PortariaArquivo",
+      "inputs": [
+        {
+          "name": "V_TpOperacao",
+          "type": "VarChar",
+          "value": "I"
+        },
+        {
+          "name": "V_Documento",
+          "type": "VarChar",
+          "value": "11122233344"
+        },
+        {
+          "name": "V_Id_Arquivo",
+          "type": "Int",
+          "value": 7
+        },
+        {
+          "name": "V_Id_TpArquivo",
+          "type": "Int",
+          "value": 2
+        },
+        {
+          "name": "V_Descricao",
+          "type": "VarChar",
+          "value": "Foto do documento"
+        },
+        {
+          "name": "V_TpArq",
+          "type": "VarChar",
+          "value": "JPG"
+        },
+        {
+          "name": "V_Conteudo",
+          "type": "Image",
+          "value": {
+            "base64": "/9j/4AAQ"
+          }
+        }
+      ]
+    }
+  ],
+  "unhandled": []
+}

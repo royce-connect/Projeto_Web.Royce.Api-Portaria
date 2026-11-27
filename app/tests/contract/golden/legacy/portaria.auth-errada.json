@@ -1,0 +1,22 @@
+{
+  "id": "portaria.auth-errada",
+  "request": {
+    "method": "POST",
+    "path": "/Portaria",
+    "auth": "wrong-header",
+    "body": {
+      "Id_Horario": "2024-01-24T09:05:00"
+    }
+  },
+  "response": {
+    "status": 203,
+    "contentType": "application/json",
+    "body": {
+      "success": false,
+      "message": "Requisição não permitida!"
+    }
+  },
+  "connects": [],
+  "calls": [],
+  "unhandled": []
+}

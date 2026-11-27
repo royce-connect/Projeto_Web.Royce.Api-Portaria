@@ -1,0 +1,37 @@
+{
+  "id": "ds.sucesso",
+  "request": {
+    "method": "POST",
+    "path": "/ds/nf/nota",
+    "auth": "header",
+    "body": {
+      "Num_Nota": "7891234567890"
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+      {
+        "Status": "OK"
+      }
+    ]
+  },
+  "connects": [
+    "Airo_DsAruja_Pro"
+  ],
+  "calls": [
+    {
+      "database": "Airo_DsAruja_Pro",
+      "procedure": "Sc_Mob_M_TesteCodigoBarra",
+      "inputs": [
+        {
+          "name": "V_CodigoBarra",
+          "type": "VarChar",
+          "value": "7891234567890"
+        }
+      ]
+    }
+  ],
+  "unhandled": []
+}

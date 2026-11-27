@@ -1,0 +1,30 @@
+{
+  "id": "separacao.pedidos-sem-codigo",
+  "request": {
+    "method": "GET",
+    "path": "/separacao/pedidos",
+    "auth": "header"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+  },
+  "connects": [
+    "royce_ctg"
+  ],
+  "calls": [
+    {
+      "database": "royce_ctg",
+      "procedure": "SE_ROY_App_S_Sep1",
+      "inputs": [
+        {
+          "name": "V_Id_Codigo",
+          "type": "Int",
+          "value": null
+        }
+      ]
+    }
+  ],
+  "unhandled": []
+}

@@ -1,0 +1,37 @@
+{
+  "id": "documento.zero-linhas",
+  "request": {
+    "method": "GET",
+    "path": "/Documento",
+    "auth": "query",
+    "query": {
+      "Documento": "000"
+    }
+  },
+  "response": {
+    "semResposta": true,
+    "prazoMs": 1500
+  },
+  "connects": [
+    "manbrape_pro"
+  ],
+  "calls": [
+    {
+      "database": "manbrape_pro",
+      "procedure": "Sc_Ger_S_Portaria_Doc_Entrada",
+      "inputs": [
+        {
+          "name": "V_Documento",
+          "type": "VarChar",
+          "value": "000"
+        }
+      ]
+    }
+  ],
+  "unhandled": [
+    {
+      "name": "Error",
+      "code": "ERR_HTTP_HEADERS_SENT"
+    }
+  ]
+}

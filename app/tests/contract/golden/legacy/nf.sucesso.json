@@ -1,0 +1,37 @@
+{
+  "id": "nf.sucesso",
+  "request": {
+    "method": "POST",
+    "path": "/nf/nota",
+    "auth": "header",
+    "body": {
+      "Num_Nota": "35240100000000000000550010000000011000000010"
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+      {
+        "Status": "OK"
+      }
+    ]
+  },
+  "connects": [
+    "royce"
+  ],
+  "calls": [
+    {
+      "database": "royce",
+      "procedure": "SE_ROY_App_M_EmbarqueAponta",
+      "inputs": [
+        {
+          "name": "V_Chave",
+          "type": "VarChar",
+          "value": "35240100000000000000550010000000011000000010"
+        }
+      ]
+    }
+  ],
+  "unhandled": []
+}

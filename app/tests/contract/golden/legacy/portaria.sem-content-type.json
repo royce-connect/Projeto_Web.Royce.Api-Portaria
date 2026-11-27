@@ -1,0 +1,24 @@
+{
+  "id": "portaria.sem-content-type",
+  "request": {
+    "method": "POST",
+    "path": "/Portaria",
+    "auth": "header",
+    "contentType": "none",
+    "body": {
+      "Id_Horario": "2024-01-24T09:05:00"
+    }
+  },
+  "response": {
+    "status": 404,
+    "contentType": "application/json",
+    "body": {
+      "Mensagem": {}
+    }
+  },
+  "connects": [
+    "manbrape_pro"
+  ],
+  "calls": [],
+  "unhandled": []
+}

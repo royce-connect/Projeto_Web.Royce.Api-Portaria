@@ -1,1 +1,10 @@
 node_modules/*
+app/node_modules/
+.work/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc

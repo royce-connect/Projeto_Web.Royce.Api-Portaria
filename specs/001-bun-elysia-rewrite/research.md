@@ -112,13 +112,13 @@ Padrão escolhido entre parênteses. Todas valem no modo compatível (padrão); 
 | ID | Situação | Legado | Novo (padrão) | Motivo |
 |---|---|---|---|---|
 | D-01 | Modo de compatibilidade | n/a | `LEGACY_COMPAT=true` | apps em campo não mudam |
-| D-02 | Credencial dos apps | `RoyceApp` fixo no código | lista em `API_CLIENT_TOKENS`, valor atual incluído | permite rotacionar/ter um token por app sem quebrar |
+| D-02 | Credencial dos apps | token único fixo no código (`src/padrao.js`) | lista em `API_CLIENT_TOKENS`, valor atual incluído | permite rotacionar/ter um token por app sem quebrar |
 | D-03 | Campo obrigatório ausente (`Id_Horario`) | 404 `{"Mensagem":{}}` | 404 `{"Mensagem":"Id_Horario é obrigatório"}` | FR-018/FR-019 |
 | D-04 | Inteiro inválido (`Codigo=abc`, `1.5`, overflow) | 404 com objeto de erro do driver | 404 `{"Mensagem":"Codigo deve ser um número inteiro"}` | mensagem legível; aceitar só `^-?\d+$` dentro de int32 |
 | D-05 | Base64 inválido | grava bytes corrompidos | 404 `{"Mensagem":"Arquivo_64 inválido"}`; prefixo `data:` aceito | integridade do documento |
 | D-06 | Content-type da imagem | sempre `image/jpg` | derivado de `TpArq`, padrão `image/jpeg` | FR-013 (depende de `.claude/db/docs/004`) |
-| D-07 | Imagem inexistente | 404 `{"Mensagem":{}}` | 404 `{"Mensagem":"Documento não encontrado"}` | FR-019 |
-| D-08 | Auth errada na imagem | consulta banco + resposta dupla | 203 único, sem banco | R-05 |
+| D-07 | Imagem inexistente | **sem resposta** (requisição pendurada, R-10; golden F-02) | 404 `{"Mensagem":"Documento não encontrado"}` | FR-019 |
+| D-08 | Auth errada na imagem | abre conexão no banco + resposta dupla; corpo `{"success":false,"message":"Não permitido"}` | 203 único com o **mesmo corpo**, sem banco | R-05 (golden F-01/F-03) |
 | D-09 | Erro de conexão/timeout | requisição pendurada ou objeto de erro | 404 `{"Mensagem":"Banco de dados indisponível"}` | R-04, FR-010 |
 | D-10 | Rota inexistente / JSON malformado / corpo grande | HTML do Express (404/400/413) | mesmo status, corpo `{ "Mensagem": ... }` | cliente JSON consistente |
 | D-11 | Query repetida (`?Documento=a&Documento=b`) | array passado ao driver (indefinido) | 404 `{"Mensagem":"Documento informado mais de uma vez"}` | entrada ambígua |

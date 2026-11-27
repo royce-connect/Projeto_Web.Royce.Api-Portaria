@@ -1,0 +1,381 @@
+{
+  "$comment": "Cenários compartilhados: o harness (node) os executa no legado e grava golden/legacy/<id>.json; os testes de contrato (bun) os executam na API nova. Valores especiais: {\"$date\": ISO}, {\"$buffer\": base64}; body {\"$raw\": texto} envia texto cru; body {\"$size\": bytes} envia JSON enorme. auth: header | query | none | wrong-header | wrong-query. Dados fictícios.",
+  "fixtures": {
+    "linhaDocumento": {
+      "Documento": "11122233344",
+      "Nome": "José D'Ávila 😀",
+      "Empresa": "Transportes Exemplo Ltda",
+      "Dt_Entrada": { "$date": "2024-01-24T12:05:00.000Z" },
+      "Valor": 12.5,
+      "Qtde": 3,
+      "Ativo": true,
+      "Obs": null,
+      "Conteudo": { "$buffer": "/9j/4AAQ" },
+      "TpArq": "JPG"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "uptimerobot.ok",
+      "request": { "method": "GET", "path": "/UptimeRobot", "auth": "none" },
+      "db": {}
+    },
+    {
+      "id": "rota.inexistente",
+      "request": { "method": "GET", "path": "/NaoExiste", "auth": "header" },
+      "db": {}
+    },
+
+    {
+      "id": "portaria.sucesso",
+      "request": {
+        "method": "POST",
+        "path": "/Portaria",
+        "auth": "header",
+        "body": {
+          "Id_Portaria": 1,
+          "Id_Horario": "2024-01-24T9:05:00",
+          "Veiculo": "Caminhão baú",
+          "Placa": "ABC1D23",
+          "Condutor": "José D'Ávila",
+          "Flg_Tipo": "E",
+          "Empresa": "Transportes Exemplo Ltda",
+          "Documento": "11122233344",
+          "Flg_Origem": "A",
+          "Cracha": "123"
+        }
+      },
+      "db": { "Sc_Ger_I_Portaria": { "rows": [{ "Retorno": 1, "Mensagem": "Registrado" }] } }
+    },
+    {
+      "id": "portaria.horario-com-zero",
+      "request": {
+        "method": "POST",
+        "path": "/Portaria",
+        "auth": "header",
+        "body": { "Id_Horario": "2024-01-24T09:05:00" }
+      },
+      "db": { "Sc_Ger_I_Portaria": { "rows": [{ "Retorno": 1 }] } }
+    },
+    {
+      "id": "portaria.horario-sem-dois-pontos",
+      "request": {
+        "method": "POST",
+        "path": "/Portaria",
+        "auth": "header",
+        "body": { "Id_Horario": "2024-01-24T9" }
+      },
+      "db": { "Sc_Ger_I_Portaria": { "rows": [{ "Retorno": 1 }] } }
+    },
+    {
+      "id": "portaria.sem-auth",
+      "request": {
+        "method": "POST",
+        "path": "/Portaria",
+        "auth": "none",
+        "body": { "Id_Horario": "2024-01-24T09:05:00" }
+      },
+      "db": { "Sc_Ger_I_Portaria": { "rows": [] } }
+    },
+    {
+      "id": "portaria.auth-errada",
+      "request": {
+        "method": "POST",
+        "path": "/Portaria",
+        "auth": "wrong-header",
+        "body": { "Id_Horario": "2024-01-24T09:05:00" }
+      },
+      "db": { "Sc_Ger_I_Portaria": { "rows": [] } }
+    },
+    {
+      "id": "portaria.sem-horario",
+      "request": { "method": "POST", "path": "/Portaria", "auth": "header", "body": { "Placa": "ABC1D23" } },
+      "db": { "Sc_Ger_I_Portaria": { "rows": [] } }
+    },
+    {
+      "id": "portaria.erro-procedure",
+      "request": {
+        "method": "POST",
+        "path": "/Portaria",
+        "auth": "header",
+        "body": { "Id_Horario": "2024-01-24T09:05:00" }
+      },
+      "db": { "Sc_Ger_I_Portaria": { "error": { "kind": "procedure", "message": "Crachá não cadastrado" } } }
+    },
+    {
+      "id": "portaria.erro-texto",
+      "request": {
+        "method": "POST",
+        "path": "/Portaria",
+        "auth": "header",
+        "body": { "Id_Horario": "2024-01-24T09:05:00" }
+      },
+      "db": { "Sc_Ger_I_Portaria": { "error": { "kind": "texto", "message": "falha em texto" } } }
+    },
+    {
+      "id": "portaria.erro-driver-sem-original",
+      "request": {
+        "method": "POST",
+        "path": "/Portaria",
+        "auth": "header",
+        "body": { "Id_Horario": "2024-01-24T09:05:00" }
+      },
+      "db": {
+        "Sc_Ger_I_Portaria": {
+          "error": { "kind": "semOriginal", "code": "EPARAM", "message": "Validation failed" }
+        }
+      }
+    },
+    {
+      "id": "portaria.rota-minuscula-com-barra",
+      "request": {
+        "method": "POST",
+        "path": "/portaria/",
+        "auth": "header",
+        "body": { "Id_Horario": "2024-01-24T09:05:00" }
+      },
+      "db": { "Sc_Ger_I_Portaria": { "rows": [{ "Retorno": 1 }] } }
+    },
+    {
+      "id": "portaria.json-malformado",
+      "request": {
+        "method": "POST",
+        "path": "/Portaria",
+        "auth": "header",
+        "body": { "$raw": "{\"Id_Horario\":" }
+      },
+      "db": { "Sc_Ger_I_Portaria": { "rows": [] } }
+    },
+    {
+      "id": "portaria.sem-content-type",
+      "request": {
+        "method": "POST",
+        "path": "/Portaria",
+        "auth": "header",
+        "contentType": "none",
+        "body": { "Id_Horario": "2024-01-24T09:05:00" }
+      },
+      "db": { "Sc_Ger_I_Portaria": { "rows": [{ "Retorno": 1 }] } }
+    },
+    {
+      "id": "portaria.corpo-maior-que-20mb",
+      "request": { "method": "POST", "path": "/Portaria", "auth": "header", "body": { "$size": 21000000 } },
+      "db": { "Sc_Ger_I_Portaria": { "rows": [] } }
+    },
+    {
+      "id": "portaria.conexao-falha-sem-detalhe",
+      "request": {
+        "method": "POST",
+        "path": "/Portaria",
+        "auth": "header",
+        "body": { "Id_Horario": "2024-01-24T09:05:00" }
+      },
+      "db": { "$connect": { "error": { "kind": "conexaoSemInfo" } } }
+    },
+
+    {
+      "id": "saida.sucesso",
+      "request": { "method": "GET", "path": "/Saida", "query": { "Cracha": "123" }, "auth": "header" },
+      "db": { "Sc_Ger_S_Portaria_Doc_Saida": { "rows": [{ "Nome": "José D'Ávila", "Cracha": "123" }] } }
+    },
+    {
+      "id": "saida.zero-linhas",
+      "request": { "method": "GET", "path": "/Saida", "query": { "Cracha": "999" }, "auth": "header" },
+      "db": { "Sc_Ger_S_Portaria_Doc_Saida": { "rows": [] } }
+    },
+    {
+      "id": "saida.sem-auth",
+      "request": { "method": "GET", "path": "/Saida", "query": { "Cracha": "123" }, "auth": "none" },
+      "db": { "Sc_Ger_S_Portaria_Doc_Saida": { "rows": [] } }
+    },
+
+    {
+      "id": "pedirdocumento.sucesso",
+      "request": {
+        "method": "GET",
+        "path": "/PedirDocumento",
+        "query": { "Documento": "11122233344" },
+        "auth": "header"
+      },
+      "db": { "Sc_Ger_S_Portaria_Doc_Entrada": { "rows": [{ "$fixture": "linhaDocumento" }] } }
+    },
+    {
+      "id": "dadosdoc.sucesso",
+      "request": {
+        "method": "GET",
+        "path": "/DadosDoc",
+        "query": { "Documento": "11122233344" },
+        "auth": "header"
+      },
+      "db": { "Sc_Ger_S_Portaria_Doc": { "rows": [{ "Documento": "11122233344", "Nome": "José D'Ávila" }] } }
+    },
+    {
+      "id": "dadosdoc.query-repetida",
+      "request": {
+        "method": "GET",
+        "path": "/DadosDoc",
+        "query": { "Documento": ["a", "b"] },
+        "auth": "header"
+      },
+      "db": { "Sc_Ger_S_Portaria_Doc": { "rows": [] } }
+    },
+    {
+      "id": "dadosdoc.sem-documento",
+      "request": { "method": "GET", "path": "/DadosDoc", "auth": "header" },
+      "db": { "Sc_Ger_S_Portaria_Doc": { "rows": [] } }
+    },
+
+    {
+      "id": "documento.imagem",
+      "request": {
+        "method": "GET",
+        "path": "/Documento",
+        "query": { "Documento": "11122233344" },
+        "auth": "query"
+      },
+      "db": { "Sc_Ger_S_Portaria_Doc_Entrada": { "rows": [{ "$fixture": "linhaDocumento" }] } }
+    },
+    {
+      "id": "documento.imagem-png",
+      "request": {
+        "method": "GET",
+        "path": "/Documento",
+        "query": { "Documento": "11122233344" },
+        "auth": "query"
+      },
+      "db": {
+        "Sc_Ger_S_Portaria_Doc_Entrada": {
+          "rows": [{ "Conteudo": { "$buffer": "iVBORw0K" }, "TpArq": "PNG" }]
+        }
+      }
+    },
+    {
+      "id": "documento.auth-errada",
+      "request": {
+        "method": "GET",
+        "path": "/Documento",
+        "query": { "Documento": "11122233344" },
+        "auth": "wrong-query"
+      },
+      "db": { "Sc_Ger_S_Portaria_Doc_Entrada": { "rows": [{ "$fixture": "linhaDocumento" }] } }
+    },
+    {
+      "id": "documento.auth-so-no-header",
+      "request": {
+        "method": "GET",
+        "path": "/Documento",
+        "query": { "Documento": "11122233344" },
+        "auth": "header"
+      },
+      "db": { "Sc_Ger_S_Portaria_Doc_Entrada": { "rows": [{ "$fixture": "linhaDocumento" }] } }
+    },
+    {
+      "id": "documento.zero-linhas",
+      "request": { "method": "GET", "path": "/Documento", "query": { "Documento": "000" }, "auth": "query" },
+      "db": { "Sc_Ger_S_Portaria_Doc_Entrada": { "rows": [] } }
+    },
+
+    {
+      "id": "inserirdocumento.sucesso",
+      "request": {
+        "method": "POST",
+        "path": "/InserirDocumento",
+        "auth": "header",
+        "body": {
+          "TpOperacao": "I",
+          "Documento": "11122233344",
+          "Id_Arquivo": 7,
+          "Id_TpArquivo": 2,
+          "Descricao": "Foto do documento",
+          "TpArq": "JPG",
+          "Arquivo_64": "/9j/4AAQ"
+        }
+      },
+      "db": { "Sc_Ger_M_PortariaArquivo": { "rows": [{ "Id_Arquivo": 7 }] } }
+    },
+    {
+      "id": "inserirdocumento.base64-corrompido",
+      "request": {
+        "method": "POST",
+        "path": "/InserirDocumento",
+        "auth": "header",
+        "body": { "TpOperacao": "I", "Documento": "11122233344", "Arquivo_64": "@@não-base64!!" }
+      },
+      "db": { "Sc_Ger_M_PortariaArquivo": { "rows": [{ "Id_Arquivo": 8 }] } }
+    },
+    {
+      "id": "inserirdocumento.sem-arquivo",
+      "request": {
+        "method": "POST",
+        "path": "/InserirDocumento",
+        "auth": "header",
+        "body": { "TpOperacao": "D", "Id_Arquivo": 7, "Arquivo_64": "" }
+      },
+      "db": { "Sc_Ger_M_PortariaArquivo": { "rows": [] } }
+    },
+
+    {
+      "id": "nf.sucesso",
+      "request": {
+        "method": "POST",
+        "path": "/nf/nota",
+        "auth": "header",
+        "body": { "Num_Nota": "35240100000000000000550010000000011000000010" }
+      },
+      "db": { "SE_ROY_App_M_EmbarqueAponta": { "rows": [{ "Status": "OK" }] } }
+    },
+    {
+      "id": "nf.erro-procedure",
+      "request": { "method": "POST", "path": "/nf/nota", "auth": "header", "body": { "Num_Nota": "1" } },
+      "db": {
+        "SE_ROY_App_M_EmbarqueAponta": { "error": { "kind": "procedure", "message": "Nota já embarcada" } }
+      }
+    },
+    {
+      "id": "ds.sucesso",
+      "request": {
+        "method": "POST",
+        "path": "/ds/nf/nota",
+        "auth": "header",
+        "body": { "Num_Nota": "7891234567890" }
+      },
+      "db": { "Sc_Mob_M_TesteCodigoBarra": { "rows": [{ "Status": "OK" }] } }
+    },
+
+    {
+      "id": "separacao.pedidos",
+      "request": {
+        "method": "GET",
+        "path": "/separacao/pedidos",
+        "query": { "Codigo": "10" },
+        "auth": "header"
+      },
+      "db": { "SE_ROY_App_S_Sep1": { "rows": [{ "Id_Pedido": 55, "Cliente": "Cliente Exemplo" }] } }
+    },
+    {
+      "id": "separacao.pedidos-codigo-invalido",
+      "request": {
+        "method": "GET",
+        "path": "/separacao/pedidos",
+        "query": { "Codigo": "abc" },
+        "auth": "header"
+      },
+      "db": { "SE_ROY_App_S_Sep1": { "rows": [] } }
+    },
+    {
+      "id": "separacao.pedidos-sem-codigo",
+      "request": { "method": "GET", "path": "/separacao/pedidos", "auth": "header" },
+      "db": { "SE_ROY_App_S_Sep1": { "rows": [] } }
+    },
+    {
+      "id": "separacao.itens",
+      "request": {
+        "method": "GET",
+        "path": "/separacao/pedidos/item",
+        "query": { "Pedido": "55" },
+        "auth": "header"
+      },
+      "db": { "SE_ROY_App_S_Sep2": { "rows": [{ "Item": 1, "Produto": "Parafuso 3/8\"", "Qtde": 10 }] } }
+    }
+  ]
+}

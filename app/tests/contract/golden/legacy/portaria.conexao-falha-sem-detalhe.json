@@ -1,0 +1,25 @@
+{
+  "id": "portaria.conexao-falha-sem-detalhe",
+  "request": {
+    "method": "POST",
+    "path": "/Portaria",
+    "auth": "header",
+    "body": {
+      "Id_Horario": "2024-01-24T09:05:00"
+    }
+  },
+  "response": {
+    "semResposta": true,
+    "prazoMs": 1500
+  },
+  "connects": [
+    "manbrape_pro"
+  ],
+  "calls": [],
+  "unhandled": [
+    {
+      "name": "TypeError",
+      "code": null
+    }
+  ]
+}

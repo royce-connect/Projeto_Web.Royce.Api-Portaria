@@ -14,7 +14,7 @@ tudo sem nunca tocar os bancos reais.
 
 ## Technical Context
 
-**Language/Version**: TypeScript 5.x (`strict` + flags da constituição) no Bun (versão fixada na T001;
+**Language/Version**: TypeScript 7.0.2 (`strict` + flags da constituição; 5.x previsto, 7.0.2 era a `latest` estável na T001) no Bun 1.3.9 (fixado na T001;
 local 1.3.9)
 
 **Primary Dependencies**: `elysia` 1.4.x (TypeBox embutido via `t`), `mssql` (tedious) — fixados em

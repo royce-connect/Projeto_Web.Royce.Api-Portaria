@@ -1,0 +1,56 @@
+{
+  "id": "pedirdocumento.sucesso",
+  "request": {
+    "method": "GET",
+    "path": "/PedirDocumento",
+    "auth": "header",
+    "query": {
+      "Documento": "11122233344"
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+      {
+        "Documento": "11122233344",
+        "Nome": "José D'Ávila 😀",
+        "Empresa": "Transportes Exemplo Ltda",
+        "Dt_Entrada": "2024-01-24T12:05:00.000Z",
+        "Valor": 12.5,
+        "Qtde": 3,
+        "Ativo": true,
+        "Obs": null,
+        "Conteudo": {
+          "type": "Buffer",
+          "data": [
+            255,
+            216,
+            255,
+            224,
+            0,
+            16
+          ]
+        },
+        "TpArq": "JPG"
+      }
+    ]
+  },
+  "connects": [
+    "manbrape_pro"
+  ],
+  "calls": [
+    {
+      "database": "manbrape_pro",
+      "procedure": "Sc_Ger_S_Portaria_Doc_Entrada",
+      "inputs": [
+        {
+          "name": "V_Documento",
+          "type": "VarChar",
+          "value": "11122233344"
+        }
+      ]
+    }
+  ],
+  "unhandled": []
+}

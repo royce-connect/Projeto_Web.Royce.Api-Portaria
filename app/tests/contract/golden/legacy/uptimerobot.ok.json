@@ -1,0 +1,18 @@
+{
+  "id": "uptimerobot.ok",
+  "request": {
+    "method": "GET",
+    "path": "/UptimeRobot",
+    "auth": "none"
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "msg": "ok"
+    }
+  },
+  "connects": [],
+  "calls": [],
+  "unhandled": []
+}

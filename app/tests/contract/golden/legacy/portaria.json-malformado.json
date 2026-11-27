@@ -1,0 +1,21 @@
+{
+  "id": "portaria.json-malformado",
+  "request": {
+    "method": "POST",
+    "path": "/Portaria",
+    "auth": "header",
+    "body": {
+      "$raw": "{\"Id_Horario\":"
+    }
+  },
+  "response": {
+    "status": 400,
+    "contentType": "text/html",
+    "body": {
+      "htmlPrimeiraLinha": "SyntaxError: Unexpected end of JSON input"
+    }
+  },
+  "connects": [],
+  "calls": [],
+  "unhandled": []
+}

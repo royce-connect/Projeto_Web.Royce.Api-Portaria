@@ -1,0 +1,23 @@
+{
+  "id": "portaria.sem-horario",
+  "request": {
+    "method": "POST",
+    "path": "/Portaria",
+    "auth": "header",
+    "body": {
+      "Placa": "ABC1D23"
+    }
+  },
+  "response": {
+    "status": 404,
+    "contentType": "application/json",
+    "body": {
+      "Mensagem": {}
+    }
+  },
+  "connects": [
+    "manbrape_pro"
+  ],
+  "calls": [],
+  "unhandled": []
+}

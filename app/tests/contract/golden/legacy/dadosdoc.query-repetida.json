@@ -1,0 +1,39 @@
+{
+  "id": "dadosdoc.query-repetida",
+  "request": {
+    "method": "GET",
+    "path": "/DadosDoc",
+    "auth": "header",
+    "query": {
+      "Documento": [
+        "a",
+        "b"
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": []
+  },
+  "connects": [
+    "manbrape_pro"
+  ],
+  "calls": [
+    {
+      "database": "manbrape_pro",
+      "procedure": "Sc_Ger_S_Portaria_Doc",
+      "inputs": [
+        {
+          "name": "V_Documento",
+          "type": "VarChar",
+          "value": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    }
+  ],
+  "unhandled": []
+}

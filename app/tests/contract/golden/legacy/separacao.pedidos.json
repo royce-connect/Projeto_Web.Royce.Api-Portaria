@@ -1,0 +1,38 @@
+{
+  "id": "separacao.pedidos",
+  "request": {
+    "method": "GET",
+    "path": "/separacao/pedidos",
+    "auth": "header",
+    "query": {
+      "Codigo": "10"
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+      {
+        "Id_Pedido": 55,
+        "Cliente": "Cliente Exemplo"
+      }
+    ]
+  },
+  "connects": [
+    "royce_ctg"
+  ],
+  "calls": [
+    {
+      "database": "royce_ctg",
+      "procedure": "SE_ROY_App_S_Sep1",
+      "inputs": [
+        {
+          "name": "V_Id_Codigo",
+          "type": "Int",
+          "value": "10"
+        }
+      ]
+    }
+  ],
+  "unhandled": []
+}
