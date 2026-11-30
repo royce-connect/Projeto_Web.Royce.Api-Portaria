@@ -13,10 +13,14 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "dependencies": {
     "express": "^4.17.1",
     "mssql": "^6.2.0",
     "nodemon": "^2.0.4",
-    "pm2": "^4.4.0"
+    "pm2": "^4.4.0",
+    "sharp": "0.35.5"
   }
 }
