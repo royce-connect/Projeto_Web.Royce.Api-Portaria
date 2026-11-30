@@ -10,7 +10,8 @@
     "contentType": "text/html",
     "body": {
       "htmlPrimeiraLinha": "Cannot GET /NaoExiste"
-    }
+    },
+    "xContentTypeOptions": "nosniff"
   },
   "connects": [],
   "calls": [],

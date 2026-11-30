@@ -13,7 +13,8 @@
     "contentType": "text/html",
     "body": {
       "htmlPrimeiraLinha": "PayloadTooLargeError: request entity too large"
-    }
+    },
+    "xContentTypeOptions": "nosniff"
   },
   "connects": [],
   "calls": [],

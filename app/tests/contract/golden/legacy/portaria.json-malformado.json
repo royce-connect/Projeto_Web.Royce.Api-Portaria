@@ -13,7 +13,8 @@
     "contentType": "text/html",
     "body": {
       "htmlPrimeiraLinha": "SyntaxError: Unexpected end of JSON input"
-    }
+    },
+    "xContentTypeOptions": "nosniff"
   },
   "connects": [],
   "calls": [],

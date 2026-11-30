@@ -22,7 +22,17 @@ function bancoDe(connStr) {
   return m ? m[1].trim() : "(desconhecido)";
 }
 
+// Spec 002: buffer grande (foto tratada) vira resumo verificável em vez do base64 inteiro no golden
+const LIMITE_BASE64_NO_GOLDEN = 4096;
+
 function valorGravado(valor) {
+  if (Buffer.isBuffer(valor) && valor.length > LIMITE_BASE64_NO_GOLDEN) {
+    return {
+      bytes: valor.length,
+      sha256: require("node:crypto").createHash("sha256").update(valor).digest("hex"),
+      inicioHex: valor.subarray(0, 16).toString("hex"),
+    };
+  }
   if (Buffer.isBuffer(valor)) return { base64: valor.toString("base64") };
   return valor === undefined ? null : valor;
 }

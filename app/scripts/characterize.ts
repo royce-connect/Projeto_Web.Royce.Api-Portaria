@@ -5,7 +5,7 @@
  * 3. Roda o harness, que compara (ou regrava, com UPDATE_SNAPSHOTS=1) os golden.
  * O legado roda SEMPRE com mssql falso e guard de rede; nunca acessa banco.
  */
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 
 const APP = `${import.meta.dir}/..`;
 const RAIZ = `${APP}/..`;
@@ -20,6 +20,10 @@ if (!existsSync(`${RAIZ}/node_modules/express/package.json`)) {
   if (rodar(["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"], RAIZ) !== 0) process.exit(1);
 }
 
-const checks = ["fake-mssql.check.cjs", "network-guard.check.cjs"].map((f) => `${PASTA}/${f}`);
+// Todos os *.check.cjs da pasta (mssql falso, guard e, desde a spec 002, as regras de imagem do legado)
+const checks = readdirSync(PASTA)
+  .filter((f) => f.endsWith(".check.cjs"))
+  .sort()
+  .map((f) => `${PASTA}/${f}`);
 if (rodar(["node", "--test", ...checks], APP) !== 0) process.exit(1);
 process.exit(rodar(["node", `${PASTA}/legacy-harness.cjs`], APP));

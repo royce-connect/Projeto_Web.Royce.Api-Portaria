@@ -65,6 +65,29 @@ test("buffer_de_parametro_image_e_gravado_em_base64", async () => {
   assert.deepEqual(fake.__calls()[0].inputs[0], { name: "V_C", type: "Image", value: { base64: "AQL/" } });
 });
 
+test("buffer_grande_e_gravado_como_tamanho_hash_e_inicio", async () => {
+  // Spec 002: fotos tratadas têm centenas de KB; o golden guarda um resumo verificável, não o base64 inteiro
+  fake.__setHandler("Sc_Proc_X", () => ({ recordset: [] }));
+  const grande = Buffer.alloc(4097, 0xab);
+  grande.write("RIFF", 0, "latin1");
+  const pool = await fake.connect(CONN);
+  await pool.request().input("V_C", fake.Image, grande).execute("Sc_Proc_X");
+  const { createHash } = require("node:crypto");
+  assert.deepEqual(fake.__calls()[0].inputs[0].value, {
+    bytes: 4097,
+    sha256: createHash("sha256").update(grande).digest("hex"),
+    inicioHex: grande.subarray(0, 16).toString("hex"),
+  });
+});
+
+test("buffer_de_ate_4096_bytes_continua_em_base64", async () => {
+  fake.__setHandler("Sc_Proc_X", () => ({ recordset: [] }));
+  const limite = Buffer.alloc(4096, 1);
+  const pool = await fake.connect(CONN);
+  await pool.request().input("V_C", fake.Image, limite).execute("Sc_Proc_X");
+  assert.deepEqual(fake.__calls()[0].inputs[0].value, { base64: limite.toString("base64") });
+});
+
 test("reproduz_os_tres_formatos_de_erro_do_legado", async () => {
   const pool = await fake.connect(CONN);
   fake.__setHandler("P1", () => fake.erroTexto("falha em texto"));

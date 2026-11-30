@@ -21,6 +21,12 @@ const GOLDEN = path.join(APP, "tests", "contract", "golden", "legacy");
 const CENARIOS = JSON.parse(fs.readFileSync(path.join(APP, "tests", "contract", "scenarios.json"), "utf8"));
 const ATUALIZAR = process.env.UPDATE_SNAPSHOTS === "1";
 const TOKEN_ERRADO = "token-errado";
+
+// Determinismo: PORTARIA_IMG_* herdadas do shell não podem mudar o oráculo (revisão QA, achado 4).
+// Cada cenário declara as suas em request.env.
+for (const chave of Object.keys(process.env)) {
+  if (chave.startsWith("PORTARIA_IMG_")) delete process.env[chave];
+}
 const PRAZO_MS = 1500;
 
 if (fake.__isFake !== true)
@@ -148,13 +154,36 @@ function normalizarResposta(res) {
   } else if (contentType?.startsWith("image/") || res.body.length > 0)
     body = { base64: res.body.toString("base64") };
   else body = null;
-  return { status: res.status, contentType, body };
+  const normalizada = { status: res.status, contentType, body };
+  // Só aparece quando o legado envia (spec 002): não muda os golden antigos
+  if (res.headers["x-content-type-options"] !== undefined)
+    normalizada.xContentTypeOptions = res.headers["x-content-type-options"];
+  return normalizada;
+}
+
+// ---------- variáveis de ambiente por cenário (spec 002: PORTARIA_IMG_*) ----------
+function aplicarAmbiente(env) {
+  const anteriores = {};
+  for (const [chave, valor] of Object.entries(env ?? {})) {
+    if (!chave.startsWith("PORTARIA_IMG_"))
+      throw new Error(`harness: env não permitida no cenário: ${chave}`);
+    anteriores[chave] = process.env[chave];
+    if (valor === null) delete process.env[chave];
+    else process.env[chave] = String(valor);
+  }
+  return () => {
+    for (const [chave, valor] of Object.entries(anteriores)) {
+      if (valor === undefined) delete process.env[chave];
+      else process.env[chave] = valor;
+    }
+  };
 }
 
 function resumoDaRequisicao(req) {
   const r = { method: req.method, path: req.path, auth: req.auth };
   if (req.query) r.query = req.query;
   if (req.contentType) r.contentType = req.contentType;
+  if (req.env) r.env = req.env;
   if (req.body !== undefined) {
     r.body = req.body.$size !== undefined ? { $size: req.body.$size } : req.body;
   }
@@ -181,12 +210,14 @@ async function main() {
   for (const cenario of CENARIOS.scenarios) {
     prepararBanco(cenario.db);
     naoTratados = [];
+    const restaurarAmbiente = aplicarAmbiente(cenario.request.env);
     console.log = () => {};
     console.error = () => {};
     const resposta = await enviar(porta, montarRequisicao(cenario.request));
     await new Promise((r) => setTimeout(r, 100));
     console.log = logOriginal;
     console.error = errorOriginal;
+    restaurarAmbiente();
 
     const atual = {
       id: cenario.id,
