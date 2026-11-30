@@ -274,6 +274,56 @@
       "request": { "method": "GET", "path": "/Documento", "query": { "Documento": "000" }, "auth": "query" },
       "db": { "Sc_Ger_S_Portaria_Doc_Entrada": { "rows": [] } }
     },
+    {
+      "id": "documento.imagem-webp",
+      "request": {
+        "method": "GET",
+        "path": "/Documento",
+        "query": { "Documento": "11122233344" },
+        "auth": "query"
+      },
+      "db": {
+        "Sc_Ger_S_Portaria_Doc_Entrada": {
+          "rows": [{ "Conteudo": { "$buffer": "UklGRhoAAABXRUJQVlA4IA==" }, "TpArq": "WEBP" }]
+        }
+      }
+    },
+    {
+      "id": "documento.imagem-webp-rotulada-jpg",
+      "request": {
+        "method": "GET",
+        "path": "/Documento",
+        "query": { "Documento": "11122233344" },
+        "auth": "query"
+      },
+      "db": {
+        "Sc_Ger_S_Portaria_Doc_Entrada": {
+          "rows": [{ "Conteudo": { "$buffer": "UklGRhoAAABXRUJQVlA4IA==" }, "TpArq": "JPG" }]
+        }
+      }
+    },
+    {
+      "id": "documento.conteudo-nulo",
+      "request": {
+        "method": "GET",
+        "path": "/Documento",
+        "query": { "Documento": "11122233344" },
+        "auth": "query"
+      },
+      "db": { "Sc_Ger_S_Portaria_Doc_Entrada": { "rows": [{ "Conteudo": null, "TpArq": "JPG" }] } }
+    },
+    {
+      "id": "documento.conteudo-vazio",
+      "request": {
+        "method": "GET",
+        "path": "/Documento",
+        "query": { "Documento": "11122233344" },
+        "auth": "query"
+      },
+      "db": {
+        "Sc_Ger_S_Portaria_Doc_Entrada": { "rows": [{ "Conteudo": { "$buffer": "" }, "TpArq": "JPG" }] }
+      }
+    },
 
     {
       "id": "inserirdocumento.sucesso",

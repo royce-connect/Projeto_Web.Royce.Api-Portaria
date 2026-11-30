@@ -10,10 +10,11 @@
   },
   "response": {
     "status": 200,
-    "contentType": "image/jpg",
+    "contentType": "image/png",
     "body": {
       "base64": "iVBORw0K"
-    }
+    },
+    "xContentTypeOptions": "nosniff"
   },
   "connects": [
     "manbrape_pro"

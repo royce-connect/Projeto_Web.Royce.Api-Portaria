@@ -1,0 +1,36 @@
+{
+  "id": "documento.imagem-webp",
+  "request": {
+    "method": "GET",
+    "path": "/Documento",
+    "auth": "query",
+    "query": {
+      "Documento": "11122233344"
+    }
+  },
+  "response": {
+    "status": 200,
+    "contentType": "image/webp",
+    "body": {
+      "base64": "UklGRhoAAABXRUJQVlA4IA=="
+    },
+    "xContentTypeOptions": "nosniff"
+  },
+  "connects": [
+    "manbrape_pro"
+  ],
+  "calls": [
+    {
+      "database": "manbrape_pro",
+      "procedure": "Sc_Ger_S_Portaria_Doc_Entrada",
+      "inputs": [
+        {
+          "name": "V_Documento",
+          "type": "VarChar",
+          "value": "11122233344"
+        }
+      ]
+    }
+  ],
+  "unhandled": []
+}

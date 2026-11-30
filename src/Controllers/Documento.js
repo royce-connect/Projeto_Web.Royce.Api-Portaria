@@ -1,4 +1,5 @@
 ﻿const padrao = require("../padrao");
+const formato = require("../imagem/formato");
 
 const sql = require("mssql");
 
@@ -113,8 +114,17 @@ module.exports = {
       })
       .then((result) => {
         sql.close();
-        response.writeHead(200, { "content-type": "image/jpg" });
-        response.write(result.recordset[0].Conteudo);
+        // Spec 002: lê a linha antes de responder (R-10) e rotula pelo formato real (W-01)
+        const linha = result.recordset[0];
+        const conteudo = linha ? linha.Conteudo : null;
+        if (!conteudo || conteudo.length === 0) {
+          return response.status(404).json({ Mensagem: "Documento não encontrado" });
+        }
+        response.writeHead(200, {
+          "content-type": formato.tipoDoConteudo(conteudo, linha.TpArq),
+          "x-content-type-options": "nosniff",
+        });
+        response.write(conteudo);
         return response.end();
       })
       .catch((err) => {

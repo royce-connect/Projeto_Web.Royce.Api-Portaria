@@ -1,0 +1,35 @@
+{
+  "id": "documento.conteudo-nulo",
+  "request": {
+    "method": "GET",
+    "path": "/Documento",
+    "auth": "query",
+    "query": {
+      "Documento": "11122233344"
+    }
+  },
+  "response": {
+    "status": 404,
+    "contentType": "application/json",
+    "body": {
+      "Mensagem": "Documento não encontrado"
+    }
+  },
+  "connects": [
+    "manbrape_pro"
+  ],
+  "calls": [
+    {
+      "database": "manbrape_pro",
+      "procedure": "Sc_Ger_S_Portaria_Doc_Entrada",
+      "inputs": [
+        {
+          "name": "V_Documento",
+          "type": "VarChar",
+          "value": "11122233344"
+        }
+      ]
+    }
+  ],
+  "unhandled": []
+}

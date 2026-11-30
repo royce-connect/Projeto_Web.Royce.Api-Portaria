@@ -9,8 +9,11 @@
     }
   },
   "response": {
-    "semResposta": true,
-    "prazoMs": 1500
+    "status": 404,
+    "contentType": "application/json",
+    "body": {
+      "Mensagem": "Documento não encontrado"
+    }
   },
   "connects": [
     "manbrape_pro"
@@ -28,10 +31,5 @@
       ]
     }
   ],
-  "unhandled": [
-    {
-      "name": "Error",
-      "code": "ERR_HTTP_HEADERS_SENT"
-    }
-  ]
+  "unhandled": []
 }
