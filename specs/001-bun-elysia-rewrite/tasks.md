@@ -154,18 +154,19 @@ correção, mostrar o teste vermelho, restaurar.
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T055 [P] [US2] Teste unitário `app/tests/unit/domain/content-type.test.ts`: `contentTypeFromTpArq` (data-model.md ImagemDocumento; `JPG`, `.jpg`, `jpeg`, `png`, `pdf`, vazio, `null`, desconhecido) ⛔ db/004
+- [ ] T055 [P] [US2] Teste unitário `app/tests/unit/domain/content-type.test.ts`: `tipoDoConteudo(bytes, tpArq)` (data-model.md ImagemDocumento) com a tabela C01–C23 de `specs/002-formato-webp/contracts/get-documento.md` (bytes × extensão, WebP, `RIFF…WAVE`, MP4 `ftyp`, BMP com cabeçalho inválido, menos de 12 bytes, ` .Webp `, vazio, `null`, desconhecido). Desbloqueada em 2026-11-30 (db/004 respondido em parte)
 - [ ] T056 [P] [US2] Teste unitário `app/tests/unit/domain/base64.test.ts`: `decodeBase64Estrito` (data-model.md ArquivoDocumento.Arquivo_64: válido, com `data:image/jpeg;base64,`, com `\r\n`, sem padding, caractere inválido, só espaços, vazio → `null`, bytes conferidos)
 - [ ] T057 [P] [US2] Teste unitário `app/tests/unit/application/documento.use-cases.test.ts`: os 4 casos de uso com gateway falso (parâmetros exatos de data-model.md ConsultaDocumento.Documento e ArquivoDocumento.*; imagem sem linha/conteúdo → `NotFound`)
 - [ ] T058 [P] [US2] Teste de integração `app/tests/integration/documento.routes.test.ts`: cenários US2-1…US2-9, `Documento` repetido na query (D-11), autorização no header em vez da URL em `/Documento`, imagem com bytes exatos e `content-type`, corpo exatamente no limite e limite + 1
-- [ ] T059 [P] [US2] Teste de contrato `app/tests/contract/documento.contract.test.ts`: golden de `PedirDocumento` (inclusive `Conteudo` como Buffer JSON), `DadosDoc`, `Documento`, `InserirDocumento`; divergências só D-05, D-06, D-07, D-08, D-11
+- [ ] T059 [P] [US2] Teste de contrato `app/tests/contract/documento.contract.test.ts`: golden de `PedirDocumento` (inclusive `Conteudo` como Buffer JSON), `DadosDoc`, `Documento`, `InserirDocumento`; divergências só D-05, D-06, D-07, D-08, D-11. Se a spec 002 já tiver entrado no legado, os golden de `documento.*` já refletem D-06/D-07 e deixam de ser divergência
 - [ ] T060 [P] [US2] Regressão `app/tests/regression/R05-documento-auth-invalida.test.ts`: `documento_com_autorizacao_invalida_responde_uma_vez_sem_consultar_banco` (conta respostas e `fake.calls.length === 0`)
 - [ ] T061 [P] [US2] Regressão `app/tests/regression/R06-base64-corrompido.test.ts`: `arquivo_base64_corrompido_nao_e_gravado` (D-05)
 - [ ] T062 [P] [US2] Regressão `app/tests/regression/R10-imagem-inexistente.test.ts`: `imagem_de_documento_inexistente_responde_em_vez_de_pendurar` (R-10, D-07; golden F-02: o legado não respondia)
 
 ### Implementation for User Story 2
 
-- [ ] T063 [P] [US2] Implementar `app/src/domain/documento/arquivo.ts` (`decodeBase64Estrito`, `contentTypeFromTpArq`; data-model.md ArquivoDocumento.Arquivo_64, ImagemDocumento)
+- [ ] T063 [P] [US2] Implementar `app/src/domain/documento/arquivo.ts` (`decodeBase64Estrito`, `tipoDoConteudo`, portando `src/imagem/formato.js` e `src/imagem/entrada.js` da spec 002; data-model.md ArquivoDocumento.Arquivo_64, ImagemDocumento)
+- [ ] T063a [US2] Portar a regra de imagem do ERP da spec 002 (`src/imagem/{padrao,regra,motorSharp,tratarFoto}.js`) para `app/src/domain/imagem/` (regra pura tipada) e `app/src/infrastructure/imagem/` (sharp), com as tabelas R01–R16 e P01–P17 de `specs/002-formato-webp/contracts/` como testes. `PORTARIA_IMG_TRATAR` na config validada; recusa `422` atrás de `LEGACY_COMPAT` (compatível = `404 {Mensagem}`)
 - [ ] T064 [US2] Implementar `app/src/http/schemas/documento.ts` (data-model.md ConsultaDocumento.*, ArquivoDocumento.*)
 - [ ] T065 [US2] Implementar `app/src/application/use-cases/documento/{pedir-documento,dados-documento,imagem-documento,incluir-arquivo}.ts`
 - [ ] T066 [US2] Implementar `app/src/http/routes/documento.ts` (auth por query **antes** do gateway, resposta binária, limite de corpo) e registrar em `create-app.ts`

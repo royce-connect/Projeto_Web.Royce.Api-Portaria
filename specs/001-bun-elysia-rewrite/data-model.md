@@ -49,7 +49,7 @@ troca o primeiro `T` se existir; `Id_Horario` vazio (`""`) → recusado como aus
 | `Id_Arquivo` | Inteiro | não | | `V_Id_Arquivo` |
 | `Id_TpArquivo` | Inteiro | não | | `V_Id_TpArquivo` |
 | `Descricao` | Texto | não | | `V_Descricao` |
-| `TpArq` | Texto | não | também define o content-type na leitura (D-06, ⛔ db/004) | `V_TpArq` |
+| `TpArq` | Texto | não | também define o content-type na leitura (D-06). Com `PORTARIA_IMG_TRATAR=1`, ignorado: vale o formato gravado pela regra de imagem do ERP (spec 002, `contracts/post-inserirdocumento.md`), que também define `Descricao` | `V_TpArq` |
 | `Arquivo_64` | Texto base64 | não | `""`/ausente → `null`; prefixo `data:<mime>;base64,` removido; quebras de linha removidas; decodificação estrita (alfabeto padrão, padding opcional); inválido → D-05; tamanho do corpo ≤ `BODY_LIMIT_BYTES` | `V_Conteudo` (Binário) |
 
 ### ConsultaSaida (query de `GET /Saida` → `Sc_Ger_S_Portaria_Doc_Saida`)
@@ -82,11 +82,18 @@ Empresa é definida pela rota, nunca pelo corpo: `royce` → banco `royce`; `ds`
   Demais colunas e tipos ⛔ db/001 e db/002.
 
 ### ImagemDocumento (`GET /Documento`)
-- Bytes de `rows[0].Conteudo`; content-type por `contentTypeFromTpArq(rows[0].TpArq)`:
-  `jpg|jpeg → image/jpeg`, `png → image/png`, `gif → image/gif`, `bmp → image/bmp`,
-  `webp → image/webp`, `pdf → application/pdf`, desconhecido/ausente → `image/jpeg` (⛔ db/004 confirma se
-  `TpArq` vem nesse result set e em qual grafia).
-- `rows` vazio ou `Conteudo` nulo → `NotFound` (D-07).
+- Bytes de `rows[0].Conteudo`; content-type por `tipoDoConteudo(rows[0].Conteudo, rows[0].TpArq)`, a
+  mesma regra do legado corrigido (spec 002, decisão W-01):
+  1. formato pelos bytes com a detecção do Ace4Storage/ERP (mínimo de 12 bytes; JPEG, PNG, WebP, GIF, TIFF,
+     HEIF, AVIF, BMP com cabeçalho válido);
+  2. senão `TpArq` normalizado (trim, sem `.`, minúsculas): `jpg|jpeg → image/jpeg`, `png → image/png`,
+     `gif → image/gif`, `bmp → image/bmp`, `webp → image/webp`, `pdf → application/pdf`;
+  3. senão `image/jpeg`;
+
+  mais `X-Content-Type-Options: nosniff`. Regra e tabela de casos C01–C26:
+  `specs/002-formato-webp/contracts/get-documento.md`. `TpArq` vem no result
+  set, sem ponto e com a caixa gravada (`WEBP`, `JPG`), confirmado em 2026-11-30 (db/004).
+- `rows` vazio ou `Conteudo` nulo ou com 0 bytes → `NotFound` (D-07).
 
 ## Entidades internas
 

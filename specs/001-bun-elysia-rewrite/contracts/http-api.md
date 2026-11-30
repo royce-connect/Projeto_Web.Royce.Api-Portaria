@@ -23,7 +23,7 @@ compatível** (padrão); o modo estrito muda só os status de erro (ver `error-m
 |---|---|---|---|---|---|
 | 1 | `GET /PedirDocumento` | header | `ConsultaDocumento` (query) | `Sc_Ger_S_Portaria_Doc_Entrada` (manbrape) | `Row[]`, `Conteudo` como `{"type":"Buffer","data":[...]}` |
 | 2 | `GET /DadosDoc` | header | `ConsultaDocumento` (query) | `Sc_Ger_S_Portaria_Doc` (manbrape) | `Row[]` |
-| 3 | `GET /Documento` | **query** `Authorization` | `ConsultaDocumento` (query) | `Sc_Ger_S_Portaria_Doc_Entrada` (manbrape) | `200` bytes, `content-type` por `TpArq` (D-06) |
+| 3 | `GET /Documento` | **query** `Authorization` | `ConsultaDocumento` (query) | `Sc_Ger_S_Portaria_Doc_Entrada` (manbrape) | `200` bytes, `content-type` pela assinatura do conteúdo, depois `TpArq` (D-06; regra em `specs/002-formato-webp/contracts/get-documento.md`) |
 | 4 | `POST /InserirDocumento` | header | `ArquivoDocumento` (body) | `Sc_Ger_M_PortariaArquivo` (manbrape) | `Row[]` |
 | 5 | `GET /Saida` | header | `ConsultaSaida` (query) | `Sc_Ger_S_Portaria_Doc_Saida` (manbrape) | `Row[]` |
 | 6 | `POST /Portaria` | header | `EventoPortaria` (body) | `Sc_Ger_I_Portaria` (manbrape) | `Row[]` |

@@ -116,7 +116,7 @@ Padrão escolhido entre parênteses. Todas valem no modo compatível (padrão); 
 | D-03 | Campo obrigatório ausente (`Id_Horario`) | 404 `{"Mensagem":{}}` | 404 `{"Mensagem":"Id_Horario é obrigatório"}` | FR-018/FR-019 |
 | D-04 | Inteiro inválido (`Codigo=abc`, `1.5`, overflow) | 404 com objeto de erro do driver | 404 `{"Mensagem":"Codigo deve ser um número inteiro"}` | mensagem legível; aceitar só `^-?\d+$` dentro de int32 |
 | D-05 | Base64 inválido | grava bytes corrompidos | 404 `{"Mensagem":"Arquivo_64 inválido"}`; prefixo `data:` aceito | integridade do documento |
-| D-06 | Content-type da imagem | sempre `image/jpg` | derivado de `TpArq`, padrão `image/jpeg` | FR-013 (depende de `.claude/db/docs/004`) |
+| D-06 | Content-type da imagem | sempre `image/jpg` | assinatura do conteúdo, depois `TpArq`, padrão `image/jpeg` (revisado em 2026-11-30 pela spec 002, W-01) | FR-013; `TpArq` confirmado no result set (db/004). Quando a spec 002 entrar no legado, os golden de `documento.*` já trazem esse comportamento |
 | D-07 | Imagem inexistente | **sem resposta** (requisição pendurada, R-10; golden F-02) | 404 `{"Mensagem":"Documento não encontrado"}` | FR-019 |
 | D-08 | Auth errada na imagem | abre conexão no banco + resposta dupla; corpo `{"success":false,"message":"Não permitido"}` | 203 único com o **mesmo corpo**, sem banco | R-05 (golden F-01/F-03) |
 | D-09 | Erro de conexão/timeout | requisição pendurada ou objeto de erro | 404 `{"Mensagem":"Banco de dados indisponível"}` | R-04, FR-010 |
@@ -131,7 +131,7 @@ Padrão escolhido entre parênteses. Todas valem no modo compatível (padrão); 
 | `.claude/db/docs/001` assinaturas e result sets | descritores (T024), fixtures SQL (T016), tipos de coluna (T031) |
 | `.claude/db/docs/002` amostras anonimizadas | fixtures realistas de contrato (T048, T059, T070, T078) |
 | `.claude/db/docs/003` usuário mínimo | runbook de implantação (T095) |
-| `.claude/db/docs/004` valores de `TpArq` | tabela de content-type (T055, T063) |
+| `.claude/db/docs/004` valores de `TpArq` | respondido em parte em 2026-11-30 (`TpArq` vem no result set); não bloqueia mais T055/T063 |
 | `.claude/db/docs/005` procedure da DS | confirmação de US3 cenário 2 (T069) |
 
 Enquanto pendentes, as tasks usam o que o código legado revela e ficam marcadas `⛔ bloqueio: db/00N` para o

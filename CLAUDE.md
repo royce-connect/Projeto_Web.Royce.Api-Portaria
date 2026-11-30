@@ -23,6 +23,12 @@ CLAUDE.md global; em conflito sobre banco, **esta regra é a mais restritiva e p
 - Modernização (Spec-Driven Development com spec-kit): constituição em `.specify/memory/constitution.md`;
   feature em `specs/001-bun-elysia-rewrite/` (`spec.md`, `plan.md`, `research.md`, `data-model.md`,
   `contracts/`, `quickstart.md`, `tasks.md`).
+- Foto do documento em WebP no legado (conversão no envio pela regra de imagem do ERP + rótulo na leitura):
+  `specs/002-formato-webp/` (branch `fix-formato-webp`). A regra normativa e a ordem dos passos estão em
+  `contracts/regra-imagem-erp.md`; os documentos de análise do usuário, em `referencias/`. Não crie pasta
+  `docs/` na raiz: documentação de feature vai na pasta da spec, e a do projeto em `.claude/project/`.
+- Definições de procedures/tabelas recebidas do usuário: `.claude/db/definicoes/` (texto como colado) e
+  análise em `.claude/project/07-procedures.md`.
 - Código novo (Bun + Elysia): `app/` (ainda não criado; implementação só com ordem do usuário).
 
 ## Testes
