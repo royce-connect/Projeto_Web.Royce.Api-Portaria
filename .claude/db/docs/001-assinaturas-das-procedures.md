@@ -53,4 +53,6 @@ select object_definition( object_id( 'Sc_Ger_I_Portaria' ) ) as Definicao
 
 ## Resultado (preenchido pelo usuário)
 
-_pendente_
+- 2026-11-27: definição de `Sc_Ger_M_PortariaArquivo` recebida (parâmetros, `TpOperacao` `I`/`D`,
+  mensagens de `raiserror`, sem result set). Ver
+  [07-procedures.md](../../project/07-procedures.md#sc_ger_m_portariaarquivo). As outras 8 seguem pendentes.

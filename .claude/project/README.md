@@ -11,6 +11,7 @@ repositório. Levantada a partir do código em 2026-11-25 (commit `4d33801` + al
 | [04-arquitetura.md](04-arquitetura.md) | Estrutura, fluxo de uma requisição, tratamento de erro, execução e deploy |
 | [05-riscos-e-debitos.md](05-riscos-e-debitos.md) | Falhas de segurança, bugs latentes e dívidas técnicas encontradas |
 | [06-desenvolvimento.md](06-desenvolvimento.md) | Como rodar, convenções, regras para mexer no projeto |
+| [07-procedures.md](07-procedures.md) | Definições de procedures recebidas e análise do comportamento (`Sc_Ger_M_PortariaArquivo`) |
 
 ## Resumo em 30 segundos
 

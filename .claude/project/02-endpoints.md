@@ -71,15 +71,17 @@ com `content-type: image/jpg` (o tipo é sempre esse, independente de `TpArq`).
 
 | Campo | Tipo SQL | Parâmetro |
 |---|---|---|
-| `TpOperacao` | VarChar | `V_TpOperacao` _(inferência: `I`/`A`/`D` como nas procs `_M_` do ERP)_ |
-| `Documento` | VarChar | `V_Documento` |
-| `Id_Arquivo` | Int | `V_Id_Arquivo` |
+| `TpOperacao` | VarChar | `V_TpOperacao` char(1): só `I` (incluir) e `D` (excluir); outro valor não faz nada e responde 200 |
+| `Documento` | VarChar | `V_Documento` char(14): acima de 14 caracteres é truncado sem erro |
+| `Id_Arquivo` | Int | `V_Id_Arquivo`: ignorado em `I` (a procedure gera o Id) e não usado em `D` |
 | `Id_TpArquivo` | Int | `V_Id_TpArquivo` |
 | `Descricao` | VarChar | `V_Descricao` |
 | `TpArq` | VarChar | `V_TpArq` (extensão/tipo do arquivo) |
 | `Arquivo_64` | Image | `V_Conteudo` (base64 decodificado; vazio/ausente → `null`) |
 
-Procedure `Sc_Ger_M_PortariaArquivo`. Limite do corpo: 20 MB (≈15 MB de arquivo).
+Procedure `Sc_Ger_M_PortariaArquivo` (comportamento em [07-procedures.md](07-procedures.md#sc_ger_m_portariaarquivo)).
+Limite do corpo: 20 MB (≈15 MB de arquivo). Sucesso responde 200 com corpo vazio (a procedure não faz
+`select`); erro da procedure (`raiserror`) responde 404 `{ "Mensagem": "<texto>" }`.
 
 ### `GET /Saida?Cracha=<cracha>`
 Procedure `Sc_Ger_S_Portaria_Doc_Saida` (`V_Cracha`). Dados para registrar a saída pelo crachá.

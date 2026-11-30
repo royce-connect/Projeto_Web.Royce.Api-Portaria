@@ -65,6 +65,27 @@ banco**; itens marcados "não reproduzido" precisam de reprodução antes de qua
 ### R-09: Procedure "Teste" em rota de produção (verificar)
 - `POST /ds/nf/nota` chama `Sc_Mob_M_TesteCodigoBarra`. Confirmar se é a procedure definitiva.
 
+### Na procedure `Sc_Ger_M_PortariaArquivo` (leitura da definição em 2026-11-27, não reproduzido)
+
+Ver [07-procedures.md](07-procedures.md#sc_ger_m_portariaarquivo).
+
+#### R-11: Inclusão sem transação (Média)
+- `SC_Ger_M_NovoLanc`, `Sc_Ger_M_Arquivo` e o `insert Tc_Ger_Portaria_Doc` rodam sem `begin tran`, e a API
+  não abre transação. Se o vínculo falhar depois do arquivo gravado, o arquivo fica órfão. O retorno de
+  `NovoLanc` não é verificado.
+
+#### R-12: Foto duplicada por documento (Média)
+- Cada `I` cria arquivo e vínculo novos, sem checar se o documento já tem foto. O app não bloqueia duplo
+  toque na câmera. `GET /Documento` usa `recordset[0]`: qual foto aparece depende da ordem da
+  `Sc_Ger_S_Portaria_Doc_Entrada` (não vista).
+
+#### R-13: Exclusão deixa o arquivo órfão (Baixa, `D` não é chamado hoje)
+- `D` apaga só os vínculos em `Tc_Ger_Portaria_Doc` pelo documento; a exclusão do arquivo está comentada.
+
+#### R-14: `@V_Documento char(14)` trunca sem erro (Média)
+- Documento com mais de 14 caracteres é cortado; documentos diferentes com o mesmo prefixo compartilham
+  vínculo e foto. Validar o tamanho na API antes de chamar a procedure.
+
 ## Dívidas técnicas
 
 | Item | Situação | Sugestão |

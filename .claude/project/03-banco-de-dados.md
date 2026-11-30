@@ -23,7 +23,7 @@ Sufixo `_pro` sugere **produção**. Não há configuração para homologação/
 | `Sc_Ger_S_Portaria_Doc_Entrada` | manbrape_pro | S = seleção | `V_Documento` | `GET /PedirDocumento`, `GET /Documento` |
 | `Sc_Ger_S_Portaria_Doc` | manbrape_pro | S | `V_Documento` | `GET /DadosDoc` |
 | `Sc_Ger_S_Portaria_Doc_Saida` | manbrape_pro | S | `V_Cracha` | `GET /Saida` |
-| `Sc_Ger_M_PortariaArquivo` | manbrape_pro | M = manutenção | `V_TpOperacao`, `V_Documento`, `V_Id_Arquivo` int, `V_Id_TpArquivo` int, `V_Descricao`, `V_TpArq`, `V_Conteudo` image | `POST /InserirDocumento` |
+| `Sc_Ger_M_PortariaArquivo` ([definição](07-procedures.md#sc_ger_m_portariaarquivo)) | manbrape_pro | M = manutenção | `V_TpOperacao` char(1), `V_Documento` char(14), `V_Id_Arquivo` int, `V_Id_TpArquivo` int, `V_Descricao` varchar(100), `V_TpArq` varchar(5), `V_Conteudo` image | `POST /InserirDocumento` |
 | `SE_ROY_App_M_EmbarqueAponta` | royce | M (específica Royce) | `V_Chave` | `POST /nf/nota` |
 | `Sc_Mob_M_TesteCodigoBarra` | Airo_DsAruja_Pro | M (mobile) | `V_CodigoBarra` | `POST /ds/nf/nota` |
 | `SE_ROY_App_S_Sep1` | royce_ctg | S | `V_Id_Codigo` int | `GET /separacao/pedidos` |

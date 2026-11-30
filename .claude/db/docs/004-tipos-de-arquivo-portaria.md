@@ -9,8 +9,10 @@
 
 ## Script (somente leitura)
 
-A tabela gravada por `Sc_Ger_M_PortariaArquivo` sai da definição (pedido 001). Supondo `Tc_Ger_Arquivo`
-(confirmar):
+A definição de `Sc_Ger_M_PortariaArquivo` (recebida em 2026-11-27, ver
+[07-procedures.md](../../project/07-procedures.md#sc_ger_m_portariaarquivo)) normaliza `TpArq` para maiúsculas
+sem ponto e delega a gravação a `Sc_Ger_M_Arquivo`; o vínculo fica em `Tc_Ger_Portaria_Doc`. A tabela do
+conteúdo ainda sai da definição de `Sc_Ger_M_Arquivo`. Supondo `Tc_Ger_Arquivo` (confirmar):
 
 ```sql
 select TpArq, count( * ) as Quantidade from Tc_Ger_Arquivo
