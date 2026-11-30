@@ -1,0 +1,16 @@
+# Tudo em LF no repositório e na cópia de trabalho (o Biome exige LF; core.autocrlf=true no Windows gerava CRLF).
+* text=auto eol=lf
+
+# Binários: nunca converter
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.bmp binary
+*.tif binary
+*.tiff binary
+*.heic binary
+*.avif binary
+*.pdf binary
+*.ico binary
