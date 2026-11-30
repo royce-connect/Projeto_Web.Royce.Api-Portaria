@@ -56,15 +56,22 @@ esquerda vinda do app:
 
 ### `GET /PedirDocumento?Documento=<doc>`
 Procedure `Sc_Ger_S_Portaria_Doc_Entrada` (`V_Documento`). Retorna o recordset (inclui o binário
-`Conteudo`, serializado em JSON como objeto Buffer).
+`Conteudo`, serializado em JSON como objeto Buffer). Colunas, pela definição recebida em 2026-11-30:
+`Descricao`, `Id_TpArquivo`, `TpArq`, `TpAcao`, `Conteudo`, só da foto mais recente do documento
+([07-procedures.md](07-procedures.md#sc_ger_s_portaria_doc_entrada)).
 
 ### `GET /DadosDoc?Documento=<doc>`
 Procedure `Sc_Ger_S_Portaria_Doc` (`V_Documento`). Dados cadastrais do documento.
 
 ### `GET /Documento?Documento=<doc>&Authorization=RoyceApp`
 Procedure `Sc_Ger_S_Portaria_Doc_Entrada`. Responde o **binário** da coluna `Conteudo` da primeira linha
-com `content-type: image/jpg` (o tipo é sempre esse, independente de `TpArq`).
-- Sem linhas → `TypeError` → 404.
+com `content-type: image/jpg` (o tipo é sempre esse, independente de `TpArq`; WebP e PNG saem rotulados
+como JPEG).
+- Sem linhas → `writeHead(200)` já enviado + `TypeError` → **requisição sem resposta** (R-10, golden
+  `documento.zero-linhas`).
+- Correção especificada em [`specs/002-formato-webp`](../../specs/002-formato-webp/contracts/get-documento.md):
+  rótulo pelo formato real (mesma detecção do Ace4Storage/ERP), depois `TpArq`, depois `image/jpeg`, com
+  `X-Content-Type-Options: nosniff`; sem foto → 404 `{"Mensagem":"Documento não encontrado"}`.
 - Autorização errada → tenta responder 203, mas tem bug de resposta dupla (ver riscos, R-05).
 
 ### `POST /InserirDocumento`: inclui/altera arquivo do documento
@@ -78,6 +85,16 @@ com `content-type: image/jpg` (o tipo é sempre esse, independente de `TpArq`).
 | `Descricao` | VarChar | `V_Descricao` |
 | `TpArq` | VarChar | `V_TpArq` (extensão/tipo do arquivo) |
 | `Arquivo_64` | Image | `V_Conteudo` (base64 decodificado; vazio/ausente → `null`) |
+
+Os dois apps mandam sempre JPEG, com `TpArq: "jpg"`, `Descricao: "<doc>.jpg"`, `Id_TpArquivo: "6"` e
+`Id_Arquivo: 0` (`specs/002-formato-webp/referencias/01` e `02`). O app **antigo** usa esta API; o app novo
+usa a API v2 (`api.app.v2.ace4.com.br`, código fora deste repositório).
+
+Mudança especificada em [`specs/002-formato-webp`](../../specs/002-formato-webp/contracts/post-inserirdocumento.md):
+com `PORTARIA_IMG_TRATAR=1`, a foto passa pela regra de imagem do ERP (`ImgAdequarAoPadrao`) antes de gravar
+e vira WebP quando compensa; `TpArq` e `Descricao` passam a ser os do formato gravado; documento, base64 e
+formato são validados, e as recusas respondem `404 {"Mensagem"}` com as mensagens do ERP. Desligado (padrão),
+nada muda.
 
 Procedure `Sc_Ger_M_PortariaArquivo` (comportamento em [07-procedures.md](07-procedures.md#sc_ger_m_portariaarquivo)).
 Limite do corpo: 20 MB (≈15 MB de arquivo). Sucesso responde 200 com corpo vazio (a procedure não faz

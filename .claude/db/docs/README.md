@@ -50,5 +50,9 @@ SQL segue o padrão de `C:\Users\matth\source\repos\Ace4\CLAUDE.md` (minúsculas
 | [001](001-assinaturas-das-procedures.md) | Parâmetros, tipos e result sets das 9 procedures | pendente |
 | [002](002-amostras-de-retorno.md) | Amostras anonimizadas de retorno para fixtures de contrato | pendente |
 | [003](003-usuario-de-banco-minimo.md) | Usuário de banco com permissão mínima (só `exec` nas 9 procs) | pendente |
-| [004](004-tipos-de-arquivo-portaria.md) | `TpArq` gravados em `Sc_Ger_M_PortariaArquivo` (content-type da imagem) | pendente |
+| [004](004-tipos-de-arquivo-portaria.md) | `TpArq` gravados em `Sc_Ger_M_PortariaArquivo` (content-type da imagem) | respondido em parte (2026-11-30) |
 | [005](005-procedure-teste-codigo-barra.md) | `Sc_Mob_M_TesteCodigoBarra` é a procedure definitiva da DS? | pendente |
+| [006](006-versao-procedures-arquivo-manbrape.md) | Versão das procedures de arquivo, bancos `_Doc` e gravação externa em `manbrape_pro` | pendente |
+| [007](007-medicao-fotos-portaria.md) | Medição das fotos da portaria antes e depois da conversão WebP (spec 002) | pendente |
+
+Definições de objetos já recebidas (texto como colado): [`../definicoes/`](../definicoes/README.md).
