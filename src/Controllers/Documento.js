@@ -1,5 +1,16 @@
 ﻿const padrao = require("../padrao");
 const formato = require("../imagem/formato");
+const { interpretarPadrao } = require("../imagem/padrao");
+const { tratarFoto } = require("../imagem/tratarFoto");
+
+// Texto do Ace4Storage para falha técnica (UploadController.MensagemFalhaTecnica)
+const MENSAGEM_FALHA_TECNICA = "Não foi possível enviar agora. Tente de novo em alguns minutos.";
+
+/** @V_TpOperacao é char(1) com collation CI: o banco inclui quando o 1º caractere é "I" ou "i". */
+function ehInclusao(corpo) {
+  const operacao = corpo && corpo.TpOperacao;
+  return String(operacao === undefined || operacao === null ? "" : operacao).charAt(0).toUpperCase() === "I";
+}
 
 const sql = require("mssql");
 
@@ -156,6 +167,23 @@ module.exports = {
         .json({ success: false, message: valida.Msg });
     }
 
+    // Spec 002: com PORTARIA_IMG_TRATAR=1, a foto da inclusão passa pela regra de imagem do ERP antes de
+    // gravar. Desligado (padrão), nada abaixo muda. Recusas respondem antes de abrir conexão com o banco.
+    let tratada = null;
+    const padraoImagem = interpretarPadrao(process.env);
+    if (padraoImagem.tratar && ehInclusao(request.body)) {
+      let resultado;
+      try {
+        resultado = await tratarFoto(request.body, padraoImagem);
+      } catch (err) {
+        console.error(JSON.stringify({ evento: "portaria.foto", resultado: "falha", erro: String(err && err.name) }));
+        return response.status(cod_erro).json({ Mensagem: MENSAGEM_FALHA_TECNICA });
+      }
+      console.log(JSON.stringify(resultado.log));
+      if (!resultado.ok) return response.status(cod_erro).json({ Mensagem: resultado.mensagem });
+      tratada = resultado;
+    }
+
     sql
       .connect(connStr)
       .then((pool) => {
@@ -182,12 +210,12 @@ module.exports = {
         return pool
           .request()
           .input("V_TpOperacao", sql.VarChar, TpOperacao)
-          .input("V_Documento", sql.VarChar, Documento)
+          .input("V_Documento", sql.VarChar, tratada ? tratada.documento : Documento)
           .input("V_Id_Arquivo", sql.Int, Id_Arquivo)
           .input("V_Id_TpArquivo", sql.Int, Id_TpArquivo)
-          .input("V_Descricao", sql.VarChar, Descricao)
-          .input("V_TpArq", sql.VarChar, TpArq)
-          .input("V_Conteudo", sql.Image, data)
+          .input("V_Descricao", sql.VarChar, tratada ? tratada.descricao : Descricao)
+          .input("V_TpArq", sql.VarChar, tratada ? tratada.tpArq : TpArq)
+          .input("V_Conteudo", sql.Image, tratada ? tratada.conteudo : data)
           .execute("Sc_Ger_M_PortariaArquivo");
       })
       .then((result) => {
